@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.mobile_push</field>
+        <field name="model">res.config.settings</field>
+        <!-- mail's view adds block#emails to General Settings on 17, 18, 19 and 20 -->
+        <field name="inherit_id" ref="mail.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='emails']" position="after">
+                <block title="Odoo Go Connector" id="mobile_push">
+                    <setting id="mobile_push_relay_enabled"
+                             help="Push notifications on the phones of people who use the Odoo Go mobile app. Off until you switch it on.">
+                        <field name="mobile_push_relay_enabled"/>
+                        <div class="content-group">
+                            <div class="alert alert-info mt8 mb0" role="status" id="mobile_push_data_notice">
+                                <p class="mb-1"><strong>What is sent, and where.</strong>
+                                    When this is on, this server sends each notification to the Odoo Go push relay,
+                                    an external service run by Neos Technologies Ltd, which passes it to Apple (iPhone)
+                                    or Google Firebase (Android) to reach the phone. Each notification contains:</p>
+                                <ul class="mb-1">
+                                    <li>the phone's push token (device token);</li>
+                                    <li>the sender's name and the record or channel name;</li>
+                                    <li>an excerpt of the message, up to 240 characters, unless "Hide message content" is on (then only "New message");</li>
+                                    <li>the unread count, this database's web address and name, and record ids
+                                        (user, document, message or activity) so the app opens the right screen.</li>
+                                </ul>
+                                <p class="mb-1">On first use the relay also receives this database's UUID, web address
+                                    and Odoo version to issue an access key. The relay forwards notifications without
+                                    storing them.</p>
+                                <p class="mb-0">While this is off, phones can register but receive nothing, and nothing
+                                    is sent outside this database. Sign-in through the phone's browser (single sign-on)
+                                    never needs this switch.</p>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting id="mobile_push_hide_content" invisible="not mobile_push_relay_enabled"
+                             help="Lock screens show only the sender and 'New message'; message text is never sent to the relay.">
+                        <field name="mobile_push_hide_content"/>
+                    </setting>
+                    <setting id="mobile_push_relay" string="Push relay" invisible="not mobile_push_relay_enabled"
+                             help="Advanced: the relay address. Keep the default unless you run your own relay.">
+                        <div class="content-group">
+                            <div class="mt8">
+                                <label for="mobile_push_relay_url" string="Relay URL" class="o_light_label"/>
+                                <field name="mobile_push_relay_url" class="w-100"/>
+                            </div>
+                            <div class="mt8">
+                                <button name="action_mobile_push_test" type="object" string="Send test notification"
+                                        class="btn-link" icon="oi-arrow-right"/>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting id="mobile_push_devices" string="Registered phones"
+                             help="Phones signed in to the Odoo Go app on this database.">
+                        <div class="content-group">
+                            <div class="mt8">
+                                <button name="%(mobile_push_connector.action_mobile_push_device)d" type="action"
+                                        string="Registered devices" class="btn-link" icon="oi-arrow-right"/>
+                                <field name="mobile_push_device_count" class="ms-2 oe_inline" readonly="1"/>
+                            </div>
+                        </div>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

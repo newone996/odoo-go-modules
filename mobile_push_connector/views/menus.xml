@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_mobile_push_root" name="Mobile Push" parent="base.menu_custom" sequence="60"
+              groups="base.group_system"/>
+    <menuitem id="menu_mobile_push_device" name="Devices" parent="menu_mobile_push_root"
+              action="mobile_push_connector.action_mobile_push_device" sequence="10"/>
+    <menuitem id="menu_mobile_push_queue" name="Retry Queue" parent="menu_mobile_push_root"
+              action="mobile_push_connector.action_mobile_push_queue" sequence="20"/>
+</odoo>

@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.odoo_go_ai</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority">95</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="Odoo Go AI" string="Odoo Go AI" name="odoo_go_ai" groups="base.group_system">
+                    <block title="Ask AI (Odoo Go app)" id="odoo_go_ai">
+                        <setting id="odoo_go_ai_data_notice" string="What is sent to OpenAI"
+                                 help="Ask AI uses an external service, OpenAI, under your own API key. Nothing is sent until you add a key below.">
+                            <div class="content-group">
+                                <div class="alert alert-info mt8 mb0" role="status" id="odoo_go_ai_data_notice_text">
+                                    <p class="mb-1">For each question asked from the Odoo Go app, this server sends to
+                                        OpenAI (api.openai.com):</p>
+                                    <ul class="mb-1">
+                                        <li>the question and the earlier questions and answers of that conversation;</li>
+                                        <li>the asking person's name, language, time zone and companies, today's
+                                            date, the Odoo version and the list of installed apps;</li>
+                                        <li>the data the read-only lookups return: field lists, record names and
+                                            values, counts and totals, limited to what that person may read in Odoo.</li>
+                                    </ul>
+                                    <p class="mb-0">Requests are made with "store" off and billed to your OpenAI
+                                        account. Your API key stays on this server and is never sent to phones.
+                                        Questions are kept in the usage log only if "Store questions" is on.</p>
+                                </div>
+                            </div>
+                        </setting>
+                        <setting id="odoo_go_ai_enabled"
+                                 help="People can ask questions about this database in plain language from the Odoo Go app. Answers use only data the asking person can see. Needs an OpenAI API key (below) before anything is sent.">
+                            <field name="odoo_go_ai_enabled"/>
+                        </setting>
+                        <setting id="odoo_go_ai_key" string="OpenAI"
+                                 help="Your company's own OpenAI API key (platform.openai.com › API keys). Usage is billed to that OpenAI account. The key stays on this server and is never sent to phones.">
+                            <div class="content-group">
+                                <div class="row mt8">
+                                    <label for="odoo_go_ai_api_key" string="API key" class="col-lg-3 o_light_label"/>
+                                    <field name="odoo_go_ai_api_key" password="True" class="col-lg-8"
+                                           placeholder="sk-..."/>
+                                </div>
+                                <div class="row mt8">
+                                    <label for="odoo_go_ai_model" string="Model" class="col-lg-3 o_light_label"/>
+                                    <field name="odoo_go_ai_model" class="col-lg-8"/>
+                                </div>
+                                <div class="row mt8">
+                                    <label for="odoo_go_ai_effort" string="Reasoning effort" class="col-lg-3 o_light_label"/>
+                                    <field name="odoo_go_ai_effort" class="col-lg-8"/>
+                                </div>
+                                <div class="mt8">
+                                    <button name="action_odoo_go_ai_test" type="object" string="Test the connection"
+                                            class="btn-link" icon="oi-arrow-right"/>
+                                </div>
+                            </div>
+                        </setting>
+                        <setting id="odoo_go_ai_groups" string="Who may use Ask AI"
+                                 help="Members of any of these groups (default: Internal User). Everyone still sees only data their own access rights allow.">
+                            <field name="odoo_go_ai_group_ids" widget="many2many_tags"/>
+                        </setting>
+                        <setting id="odoo_go_ai_log_usage"
+                                 help="One line per question: who, when, tokens, duration, number of lookups. No answers or data.">
+                            <field name="odoo_go_ai_log_usage"/>
+                            <div class="mt8">
+                                <button name="%(odoo_go_ai.action_odoo_go_ai_log)d" type="action"
+                                        string="Usage log" class="btn-link" icon="oi-arrow-right"/>
+                            </div>
+                        </setting>
+                        <setting id="odoo_go_ai_store_questions"
+                                 help="Also keep the text of each question in the usage log. Off by default for privacy.">
+                            <field name="odoo_go_ai_store_questions"/>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+</odoo>

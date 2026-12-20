@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="ir_cron_mobile_push_retry" model="ir.cron">
+            <field name="name">Mobile push: retry failed notifications</field>
+            <field name="model_id" ref="model_mobile_push_queue"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_retry()</field>
+            <field name="user_id" ref="base.user_root"/>
+            <field name="interval_number">5</field>
+            <field name="interval_type">minutes</field>
+            <field name="active" eval="True"/>
+        </record>
+    </data>
+    <!-- Odoo 17 only: numbercall=-1 (field removed in 18, so it cannot be set above) -->
+    <function model="mobile.push.queue" name="_fix_cron_for_version"/>
+</odoo>

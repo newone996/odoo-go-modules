@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_mobile_push_device_form" model="ir.ui.view">
+        <field name="name">mobile.push.device.form</field>
+        <field name="model">mobile.push.device</field>
+        <field name="arch" type="xml">
+            <form string="Mobile Device" create="false">
+                <sheet>
+                    <widget name="web_ribbon" title="Inactive" bg_color="text-bg-danger" invisible="active"/>
+                    <group>
+                        <group>
+                            <field name="user_id" readonly="1"/>
+                            <field name="device_name"/>
+                            <field name="platform" readonly="1"/>
+                            <field name="environment" readonly="1"/>
+                            <field name="active"/>
+                        </group>
+                        <group>
+                            <field name="app_id" readonly="1"/>
+                            <field name="app_version" readonly="1"/>
+                            <field name="locale" readonly="1"/>
+                            <field name="token_preview" readonly="1"/>
+                            <field name="last_seen" readonly="1"/>
+                            <field name="last_error" readonly="1"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_mobile_push_device_search" model="ir.ui.view">
+        <field name="name">mobile.push.device.search</field>
+        <field name="model">mobile.push.device</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="user_id"/>
+                <field name="device_name"/>
+                <filter name="ios" string="iOS" domain="[('platform', '=', 'ios')]"/>
+                <filter name="android" string="Android" domain="[('platform', '=', 'android')]"/>
+                <separator/>
+                <filter name="inactive" string="Inactive" domain="[('active', '=', False)]"/>
+                <separator/>
+                <filter name="group_user" string="User" context="{'group_by': 'user_id'}"/>
+                <filter name="group_platform" string="Platform" context="{'group_by': 'platform'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_mobile_push_queue_form" model="ir.ui.view">
+        <field name="name">mobile.push.queue.form</field>
+        <field name="model">mobile.push.queue</field>
+        <field name="arch" type="xml">
+            <form string="Queued push notification" create="false" edit="false">
+                <sheet>
+                    <group>
+                        <field name="device_id"/>
+                        <field name="user_id"/>
+                        <field name="state"/>
+                        <field name="attempts"/>
+                        <field name="last_error"/>
+                        <field name="create_date"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- List views and window actions differ between versions (<tree>/"tree" in 17,
+         <list>/"list" in 18+), so they are created in Python with proper XML ids. -->
+    <function model="mobile.push.device" name="_load_version_specific_views"/>
+</odoo>

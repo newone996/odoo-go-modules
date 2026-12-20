@@ -8,8 +8,8 @@ This branch is for **Odoo 19.0** (Community and Enterprise, odoo.sh and self-hos
 
 | Module | Technical name | Version | What it does |
 |---|---|---|---|
-| [Odoo Go Connector](mobile_push_connector/README.md) | `mobile_push_connector` | 19.0.1.1.0 | Push notifications (opt-in, via the Odoo Go push relay) and single sign-on through the phone's browser |
-| [Odoo Go AI](odoo_go_ai/README.md) | `odoo_go_ai` | 19.0.1.0.0 | Ask AI: plain-language questions about your data, answered with your own OpenAI key (read-only) |
+| [Odoo Go Connector](mobile_push_connector/README.md) | `mobile_push_connector` | 19.0.1.1.1 | Push notifications (opt-in, via the Odoo Go push relay) and single sign-on through the phone's browser |
+| [Odoo Go AI](odoo_go_ai/README.md) | `odoo_go_ai` | 19.0.1.0.1 | Ask AI: plain-language questions about your data, answered with your own OpenAI key (read-only) |
 
 ## Install
 

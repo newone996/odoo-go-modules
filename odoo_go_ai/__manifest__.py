@@ -1,9 +1,9 @@
 # Part of Odoo Go AI. See LICENSE file for full copyright and licensing details.
 {
     "name": "Odoo Go AI",
-    "summary": "Ask questions about your Odoo in plain language from the Go for Odoo mobile app. "
-               "Uses an external service (OpenAI) with your own API key: the question and the records "
-               "needed to answer it are sent to OpenAI once an admin adds a key",
+    "summary": "Ask your Odoo questions in plain language from the Go for Odoo mobile app and get answers from "
+               "your live data, read-only. Uses an external service (OpenAI) with your own API key: the question and "
+               "the records needed to answer it are sent to OpenAI once an admin adds a key",
     "description": """
 Natural-language questions about the whole Odoo database from the Go for Odoo mobile app (iOS and Android,
 shown as "Odoo Go" on the phone), e.g. "how much have we invoiced this month?".
@@ -18,7 +18,7 @@ Odoo Go is made by Neos Technologies Ltd and is not affiliated with or endorsed 
 """,
     # Odoo prefixes a bare version with the series (17.0/18.0/19.0) automatically.
     # scripts/make-release-branches.sh rewrites it to e.g. "18.0.1.0.0" for apps.odoo.com.
-    "version": "19.0.1.0.0",
+    "version": "19.0.1.0.1",
     "category": "Productivity",
     "author": "Neos Technologies Ltd",
     "maintainer": "Neos Technologies Ltd",
@@ -39,9 +39,10 @@ Odoo Go is made by Neos Technologies Ltd and is not affiliated with or endorsed 
     # first image = cover (thumbnail); the first *_screenshot is the big screenshot on apps.odoo.com
     "images": [
         "static/description/cover.png",
+        "static/description/ai_answer_screenshot.png",
+        "static/description/ai_records_screenshot.png",
+        "static/description/ai_app_screenshot.png",
         "static/description/ai_settings_screenshot.png",
-        "static/description/ai_test_screenshot.png",
-        "static/description/ai_log_screenshot.png",
     ],
     "installable": True,
     "application": False,

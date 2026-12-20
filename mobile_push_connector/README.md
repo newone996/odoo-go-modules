@@ -76,6 +76,14 @@ address, the user once signed in, and one-way hashes of the code and of the brow
 code is used, and expired rows by Odoo's daily clean-up. Logs record outcomes, IP and user id, never codes or
 secrets. Repeated failures from one IP address are rate-limited.
 
+## Connect your phone (QR) and roll-out
+
+Every internal user has **Connect your phone** in the user menu: a page (`/odoo_go/connect`) with a QR code drawn on
+the server that signs the app in as that person — single use, 120 s, refreshed every 90 s. Administrators get
+**Settings › Odoo Go Connector › Roll out to your team**: a printable invite page (`/odoo_go/connect/team`, QR with
+the database address only) and an optional Discuss message to chosen people/groups, sent only when they press Send.
+Nothing leaves the database; no opt-in needed. Details: `docs/DESIGN.md` §14.1.
+
 ## Settings
 
 **Settings › General Settings › Odoo Go Connector**:

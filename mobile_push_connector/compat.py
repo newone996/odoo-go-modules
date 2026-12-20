@@ -149,3 +149,21 @@ def new_login_session(request, user):
     user.with_user(user).sudo()._update_last_login()
     request.update_env(user=user.id)
     return session
+
+
+def get_or_create_chat(env, partner_ids):
+    """The direct-message channel between the current user and ``partner_ids`` (created if needed), as the current
+    user. 17/18: ``discuss.channel.channel_get``; 19+: ``_get_or_create_chat`` (19 also takes ``pin``)."""
+    Channel = env["discuss.channel"]
+    if hasattr(Channel, "_get_or_create_chat"):
+        return Channel._get_or_create_chat(partner_ids)
+    return Channel.channel_get(partner_ids)
+
+
+def group_users(group):
+    """All users of ``group`` (incl. through implied groups where the version tracks that): 20+ ``all_user_ids``,
+    19 ``all_user_ids``/``user_ids``, 17/18 ``users``."""
+    for name in ("all_user_ids", "user_ids", "users"):
+        if name in group._fields:
+            return group.mapped(name)
+    return group.env["res.users"]

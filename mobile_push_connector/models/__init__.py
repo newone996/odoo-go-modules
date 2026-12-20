@@ -6,3 +6,4 @@ from . import mail_thread
 from . import mail_activity
 from . import res_config_settings
 from . import odoo_go_auth_handoff
+from . import odoo_go_connect

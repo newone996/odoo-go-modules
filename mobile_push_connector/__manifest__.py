@@ -1,7 +1,7 @@
 # Part of Mobile Push Connector. See LICENSE file for full copyright and licensing details.
 {
     "name": "Odoo Go Connector",
-    "summary": "Push notifications and single sign-on for the Go for Odoo mobile app (iOS, Android). "
+    "summary": "Push notifications, QR \"Connect your phone\" and single sign-on for the Go for Odoo mobile app. "
                "Push is opt-in and uses an external relay: device token, sender, message excerpt, "
                "database address/name and record ids are sent once an admin enables it",
     "description": """
@@ -12,6 +12,8 @@ Companion module for the Go for Odoo mobile app (iOS and Android, shown as "Odoo
   Then each notification (phone push token, sender name, record/channel name, up to 240 characters of the message
   unless content hiding is on, unread count, database web address and name, record ids) goes to the Odoo Go push
   relay run by Neos Technologies Ltd, which forwards it to Apple or Google without storing it.
+* "Connect your phone": a QR code in every user's menu signs the app in without typing (single use, 2 minutes);
+  admins can print an invite page or send a Discuss message to the team. Sends nothing outside the database.
 * Single sign-on in the app (Google, Microsoft, any OAuth provider, passkeys, 2FA) through the phone's browser.
   Sends nothing outside the database and needs no opt-in.
 
@@ -35,13 +37,20 @@ Odoo Go is made by Neos Technologies Ltd and is not affiliated with or endorsed 
         "security/access.xml",
         "data/ir_cron.xml",
         "views/mobile_push_views.xml",
+        "views/odoo_go_rollout_views.xml",
         "views/res_config_settings_views.xml",
         "views/menus.xml",
     ],
+    "assets": {
+        "web.assets_backend": [
+            "mobile_push_connector/static/src/js/user_menu.js",
+        ],
+    },
     # first image = cover (thumbnail); the first *_screenshot is the big screenshot on apps.odoo.com
     "images": [
         "static/description/cover.png",
         "static/description/connector_optin_screenshot.png",
+        "static/description/connector_connect_screenshot.png",
         "static/description/connector_settings_screenshot.png",
         "static/description/connector_test_screenshot.png",
         "static/description/connector_devices_screenshot.png",

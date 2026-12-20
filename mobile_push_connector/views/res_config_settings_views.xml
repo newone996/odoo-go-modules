@@ -50,6 +50,15 @@
                             </div>
                         </div>
                     </setting>
+                    <setting id="odoo_go_rollout" string="Roll out to your team"
+                             help="Everyone finds &quot;Connect your phone&quot; in their user menu: a QR code that signs the app in without typing (works without push, nothing leaves the database). Print a team page or send people a Discuss message.">
+                        <div class="content-group">
+                            <div class="mt8">
+                                <button name="%(mobile_push_connector.action_odoo_go_rollout)d" type="action"
+                                        string="Roll out to your team" class="btn-link" icon="oi-arrow-right"/>
+                            </div>
+                        </div>
+                    </setting>
                     <setting id="mobile_push_devices" string="Registered phones"
                              help="Phones signed in to the Odoo Go app on this database.">
                         <div class="content-group">

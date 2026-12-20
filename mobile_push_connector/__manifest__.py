@@ -1,9 +1,9 @@
 # Part of Mobile Push Connector. See LICENSE file for full copyright and licensing details.
 {
     "name": "Odoo Go Connector",
-    "summary": "Push notifications, QR \"Connect your phone\" and single sign-on for the Go for Odoo mobile app. "
-               "Push is opt-in and uses an external relay: device token, sender, message excerpt, "
-               "database address/name and record ids are sent once an admin enables it",
+    "summary": "Instant push notifications, replies from the notification and one-tap single sign-on for the "
+               "Go for Odoo mobile app (iPhone, iPad, Android). Push is opt-in and uses an external relay: device "
+               "token, sender, message excerpt, database address/name and record ids are sent once an admin enables it",
     "description": """
 Companion module for the Go for Odoo mobile app (iOS and Android, shown as "Odoo Go" on the phone).
 
@@ -21,7 +21,7 @@ Odoo Go is made by Neos Technologies Ltd and is not affiliated with or endorsed 
 """,
     # Odoo prefixes a bare version with the series (17.0/18.0/19.0) automatically.
     # tools/make_release_branches.sh rewrites it to e.g. "18.0.1.0.0" for apps.odoo.com.
-    "version": "20.0.1.1.0",
+    "version": "20.0.1.1.1",
     "category": "Productivity/Discuss",
     "author": "Neos Technologies Ltd",
     "maintainer": "Neos Technologies Ltd",
@@ -49,11 +49,11 @@ Odoo Go is made by Neos Technologies Ltd and is not affiliated with or endorsed 
     # first image = cover (thumbnail); the first *_screenshot is the big screenshot on apps.odoo.com
     "images": [
         "static/description/cover.png",
-        "static/description/connector_optin_screenshot.png",
-        "static/description/connector_connect_screenshot.png",
+        "static/description/connector_push_screenshot.png",
+        "static/description/connector_reply_screenshot.png",
+        "static/description/connector_sso_screenshot.png",
+        "static/description/connector_app_screenshot.png",
         "static/description/connector_settings_screenshot.png",
-        "static/description/connector_test_screenshot.png",
-        "static/description/connector_devices_screenshot.png",
     ],
     "installable": True,
     "application": False,

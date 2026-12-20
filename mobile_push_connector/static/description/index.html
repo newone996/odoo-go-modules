@@ -1,181 +1,274 @@
-<section class="container">
+<!-- Odoo Apps description: Bootstrap classes + inline color/font/margin/padding/border styles only; no scripts. -->
+<section class="container" style="font-family:-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;color:#0f1012;padding-top:24px;padding-bottom:8px;">
     <div class="row">
-        <div class="col-md-12 text-center" style="padding-top:32px;padding-bottom:16px;">
-            <h2 style="color:#c31432;font-weight:700;">Odoo Go Connector</h2>
-            <h4 style="color:#1d1f23;font-weight:400;">Push notifications and single sign-on for the Go for Odoo mobile app</h4>
-            <p style="color:#5c5f66;margin-top:16px;">
-                The companion module for <b>Go for Odoo</b>, a native mobile app for iPhone, iPad and Android
-                (shown as "Odoo Go" on the phone) by Neos Technologies Ltd.
-                Not affiliated with or endorsed by Odoo S.A.
+        <div class="col-lg-10 offset-lg-1 text-center">
+            <p style="color:#c31432;font-size:14px;font-weight:700;letter-spacing:2px;margin-bottom:12px;">FOR THE GO FOR ODOO MOBILE APP</p>
+            <h1 style="font-size:40px;font-weight:800;line-height:1.15;color:#0f1012;margin-bottom:16px;">Your Odoo, on every phone.<br/>Notifications and sign-in that just work.</h1>
+            <p style="font-size:20px;line-height:1.55;color:#5d5f66;margin-bottom:28px;">
+                Odoo Go Connector is the free companion module for <b style="color:#0f1012;">Go for Odoo</b>, the native
+                iPhone, iPad and Android app for Odoo by Neos Technologies. Install it once and your whole team gets
+                instant push notifications, replies straight from the lock screen and one-tap single sign-on.
             </p>
         </div>
     </div>
     <div class="row">
-        <div class="col-md-12 text-center" style="padding-bottom:24px;">
-            <img src="cover.png" alt="Odoo Go Connector" class="img-fluid" style="border:1px solid #dddddd;border-radius:8px;"/>
+        <div class="col-12 text-center">
+            <img src="cover.png" alt="Odoo Go Connector: push notifications and single sign-on for Go for Odoo" class="img-fluid" style="border-radius:20px;border:1px solid #e4e1da;"/>
+        </div>
+    </div>
+    <div class="row" style="margin-top:28px;">
+        <div class="col-md-4 text-center" style="padding:12px;">
+            <p style="font-size:30px;font-weight:800;color:#c31432;margin-bottom:0;">Instant</p>
+            <p style="font-size:15px;color:#5d5f66;">chats, @mentions, Inbox and activities on the phone</p>
+        </div>
+        <div class="col-md-4 text-center" style="padding:12px;">
+            <p style="font-size:30px;font-weight:800;color:#c31432;margin-bottom:0;">One tap</p>
+            <p style="font-size:15px;color:#5d5f66;">sign-in with Google, Microsoft or any OAuth provider</p>
+        </div>
+        <div class="col-md-4 text-center" style="padding:12px;">
+            <p style="font-size:30px;font-weight:800;color:#c31432;margin-bottom:0;">Opt-in</p>
+            <p style="font-size:15px;color:#5d5f66;">nothing leaves your database until an admin says so</p>
         </div>
     </div>
 </section>
 
-<section class="container" style="border-top:1px solid #e5e5e5;padding-top:24px;">
+<!-- Demo video placeholder: once the video is on the Neos YouTube channel, add a canonical link here, e.g.
+<section class="container" style="padding-top:8px;padding-bottom:8px;">
+    <div class="row"><div class="col-12 text-center">
+        <a href="https://www.youtube.com/watch?v=VIDEO_ID" target="_blank" style="color:#c31432;font-size:18px;font-weight:700;">Watch Go for Odoo in action (1 min video)</a>
+    </div></div>
+</section>
+-->
+
+<section class="container" style="font-family:-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;color:#0f1012;padding-top:40px;">
     <div class="row">
-        <div class="col-md-12">
-            <h3 style="color:#c31432;">What it does</h3>
+        <div class="col-12 text-center" style="margin-bottom:28px;">
+            <p style="color:#c31432;font-size:14px;font-weight:700;letter-spacing:2px;margin-bottom:8px;">WHAT YOUR TEAM GETS</p>
+            <h2 style="font-size:34px;font-weight:800;color:#0f1012;">Odoo in their pocket, the moment it matters</h2>
         </div>
-        <div class="col-md-6">
-            <h5 style="font-weight:700;">Push notifications (opt-in)</h5>
-            <ul>
-                <li>Direct messages and group chats from Discuss</li>
-                <li>Channels a person set to "All messages" (Odoo 18 and later)</li>
-                <li>@mentions in channels and in the chatter of any record</li>
-                <li>Inbox notifications for records a person follows</li>
-                <li>Activities someone else assigns to a person</li>
-                <li>Never about your own messages; muted conversations stay quiet</li>
-                <li>Each person chooses what they get and can hide message text on the lock screen;
-                    administrators can hide it for everyone</li>
-            </ul>
+    </div>
+    <div class="row">
+        <div class="col-md-6" style="margin-bottom:28px;">
+            <div style="border:1px solid #e4e1da;border-radius:20px;padding:20px;">
+                <img src="connector_push.gif" alt="A push notification arrives and opens the sales order in the app" class="img-fluid d-block mx-auto" style="border-radius:14px;"/>
+                <h3 style="font-size:22px;font-weight:750;color:#0f1012;margin-top:18px;">Notifications that open the right record</h3>
+                <p style="font-size:16px;line-height:1.6;color:#5d5f66;margin-bottom:0;">
+                    Direct messages, group chats, @mentions in any chatter, Inbox notifications for records people
+                    follow, and activities assigned to them. One tap opens the document in the app, right at the message.
+                </p>
+            </div>
         </div>
-        <div class="col-md-6">
-            <h5 style="font-weight:700;">"Connect your phone" QR code</h5>
-            <ul>
-                <li>Everyone gets <i>Connect your phone</i> in their user menu: a QR code that signs the app in as
-                    them, without typing a server address or password.</li>
-                <li>Single-use code, valid 2 minutes, refreshed every 90 seconds; generated on your server.</li>
-                <li>Administrators: <i>Roll out to your team</i> gives a printable invite page and, only when you press
-                    Send, a Discuss message to the people or groups you choose.</li>
-                <li>Sends nothing outside your database. Works without the push opt-in.</li>
-            </ul>
+        <div class="col-md-6" style="margin-bottom:28px;">
+            <div style="border:1px solid #e4e1da;border-radius:20px;padding:20px;">
+                <img src="connector_reply.gif" alt="Replying to a chat message from the notification" class="img-fluid d-block mx-auto" style="border-radius:14px;"/>
+                <h3 style="font-size:22px;font-weight:750;color:#0f1012;margin-top:18px;">Reply without opening the app</h3>
+                <p style="font-size:16px;line-height:1.6;color:#5d5f66;margin-bottom:0;">
+                    Long-press, type, send: the reply is posted in Odoo as that person. Activities can be marked done
+                    and Inbox messages marked as read straight from the notification, on iPhone, iPad and Android.
+                </p>
+            </div>
         </div>
-        <div class="col-md-6">
-            <h5 style="font-weight:700;">Sign-in through the phone's browser</h5>
-            <ul>
-                <li>Google and many Microsoft tenants refuse sign-in inside an app's embedded browser. With this module
-                    the app opens your normal Odoo login page in the phone's own browser.</li>
-                <li>Every login method your database uses works: passwords, two-factor authentication, passkeys and
-                    every provider of Odoo's OAuth module (<code>auth_oauth</code>).</li>
-                <li>One-time code (120 seconds, single use) plus PKCE; the app gets its own normal Odoo session.</li>
-                <li>Sends nothing outside your database. Works without the push opt-in. Nothing to configure.</li>
-            </ul>
+        <div class="col-md-6" style="margin-bottom:28px;">
+            <div style="border:1px solid #e4e1da;border-radius:20px;padding:20px;">
+                <img src="connector_sso.gif" alt="One tap on Continue with the company's sign-in provider signs the app in" class="img-fluid d-block mx-auto" style="border-radius:14px;"/>
+                <h3 style="font-size:22px;font-weight:750;color:#0f1012;margin-top:18px;">One-tap single sign-on</h3>
+                <p style="font-size:16px;line-height:1.6;color:#5d5f66;margin-bottom:0;">
+                    The sign-in buttons of your Odoo login page appear in the app. Google, Microsoft and every provider
+                    of Odoo's OAuth module, plus passwords, passkeys and two-factor authentication, work through the
+                    phone's own secure browser. Next time it is one tap.
+                </p>
+            </div>
+        </div>
+        <div class="col-md-6" style="margin-bottom:28px;">
+            <div style="border:1px solid #e4e1da;border-radius:20px;padding:20px;">
+                <img src="app_home_search.gif" alt="Go for Odoo home screen with apps A to Z and search" class="img-fluid d-block mx-auto" style="border-radius:14px;"/>
+                <h3 style="font-size:22px;font-weight:750;color:#0f1012;margin-top:18px;">A real app, not a shrunken website</h3>
+                <p style="font-size:16px;line-height:1.6;color:#5d5f66;margin-bottom:0;">
+                    Go for Odoo shows every app A to Z, finds any menu or record as you type, and opens native lists and
+                    forms that follow Odoo's own views and access rights, including custom and Studio apps.
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-12">
+            <div style="border:1px solid #e4e1da;border-radius:20px;padding:24px 28px;margin-bottom:8px;">
+                <h3 style="font-size:20px;font-weight:750;color:#0f1012;">Also in the module</h3>
+                <div class="row">
+                    <div class="col-md-6">
+                        <ul style="font-size:16px;line-height:1.7;color:#5d5f66;padding-left:20px;margin-bottom:0;">
+                            <li>Respects Odoo's own notification settings: muted conversations stay quiet, channels only when set to "All messages", never about your own messages.</li>
+                            <li>Each person chooses what they get and can hide message text on the lock screen; administrators can hide it for everyone.</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <ul style="font-size:16px;line-height:1.7;color:#5d5f66;padding-left:20px;margin-bottom:0;">
+                            <li>"Connect your phone" in every user's menu: a personal sign-in QR code (single use, valid 2 minutes).</li>
+                            <li>"Roll out to your team" for administrators: a printable invite page and, only when you press Send, a Discuss message to the people you choose.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 </section>
 
-<section class="container" style="border-top:1px solid #e5e5e5;padding-top:24px;">
+<section class="container" style="font-family:-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;color:#0f1012;padding-top:40px;">
     <div class="row">
-        <div class="col-md-12">
-            <h3 style="color:#c31432;">External service and the data it receives</h3>
-            <div style="border:1px solid #c31432;border-radius:8px;padding:16px;margin-bottom:16px;">
-                <p><b>Push notifications use an external service and are off until an administrator switches them
-                    on</b> in <i>Settings &rsaquo; General Settings &rsaquo; Odoo Go Connector &rsaquo; Send
-                    notifications to phones via the Odoo Go relay</i>. The setting explains the following before it is
-                    ticked. Until then nothing is sent; phones can register but receive nothing.</p>
-                <p>Apple and Google accept pushes for an app only from its publisher, so when push is on, Odoo sends
-                    each notification to the <b>Odoo Go push relay</b>, operated by Neos Technologies Ltd, which
-                    forwards it to Apple Push Notification service (iPhone, iPad) or Firebase Cloud Messaging
-                    (Android). Each notification contains:</p>
-                <ul>
+        <div class="col-12 text-center" style="margin-bottom:24px;">
+            <p style="color:#c31432;font-size:14px;font-weight:700;letter-spacing:2px;margin-bottom:8px;">HOW IT WORKS</p>
+            <h2 style="font-size:34px;font-weight:800;color:#0f1012;">Live in three steps</h2>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-4" style="margin-bottom:20px;">
+            <div style="border:1px solid #e4e1da;border-radius:20px;padding:24px;">
+                <p style="font-size:40px;font-weight:800;color:#c31432;line-height:1;margin-bottom:12px;">1</p>
+                <h4 style="font-size:19px;font-weight:750;color:#0f1012;">Install the module</h4>
+                <p style="font-size:15px;line-height:1.6;color:#5d5f66;margin-bottom:0;">Add it to your odoo.sh or self-hosted Odoo, update the Apps list and activate <i>Odoo Go Connector</i>. It depends only on Discuss.</p>
+            </div>
+        </div>
+        <div class="col-md-4" style="margin-bottom:20px;">
+            <div style="border:1px solid #e4e1da;border-radius:20px;padding:24px;">
+                <p style="font-size:40px;font-weight:800;color:#c31432;line-height:1;margin-bottom:12px;">2</p>
+                <h4 style="font-size:19px;font-weight:750;color:#0f1012;">An admin switches push on</h4>
+                <p style="font-size:15px;line-height:1.6;color:#5d5f66;margin-bottom:0;"><i>Settings &rsaquo; General Settings &rsaquo; Odoo Go Connector</i>: one tick, after reading exactly what is sent. Send yourself a test notification.</p>
+            </div>
+        </div>
+        <div class="col-md-4" style="margin-bottom:20px;">
+            <div style="border:1px solid #e4e1da;border-radius:20px;padding:24px;">
+                <p style="font-size:40px;font-weight:800;color:#c31432;line-height:1;margin-bottom:12px;">3</p>
+                <h4 style="font-size:19px;font-weight:750;color:#0f1012;">Staff connect their phones</h4>
+                <p style="font-size:15px;line-height:1.6;color:#5d5f66;margin-bottom:0;">Everyone installs Go for Odoo from their phone's app store and signs in with their usual Odoo login: one tap with single sign-on.</p>
+            </div>
+        </div>
+    </div>
+    <div class="row" style="margin-top:12px;">
+        <div class="col-12 text-center">
+            <img src="connector_settings_screenshot.png" alt="The one setting administrators use, with the data explanation" class="img-fluid" style="border-radius:20px;border:1px solid #e4e1da;"/>
+        </div>
+    </div>
+</section>
+
+<section class="container" style="font-family:-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;color:#0f1012;padding-top:48px;">
+    <div class="row">
+        <div class="col-12 text-center" style="margin-bottom:24px;">
+            <p style="color:#c31432;font-size:14px;font-weight:700;letter-spacing:2px;margin-bottom:8px;">PRIVACY AND DATA</p>
+            <h2 style="font-size:34px;font-weight:800;color:#0f1012;">Exactly what goes where</h2>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-7" style="margin-bottom:20px;">
+            <div style="border:2px solid #c31432;border-radius:20px;padding:24px 28px;">
+                <h4 style="font-size:19px;font-weight:750;color:#0f1012;">Push notifications use an external service, and only after an admin opts in</h4>
+                <p style="font-size:15px;line-height:1.65;color:#3b3d42;">
+                    Nothing is sent until an administrator ticks <i>Send notifications to phones via the Odoo Go relay</i>
+                    in <i>Settings &rsaquo; General Settings &rsaquo; Odoo Go Connector</i>. Until then phones can register
+                    but receive nothing.
+                </p>
+                <p style="font-size:15px;line-height:1.65;color:#3b3d42;">
+                    Apple and Google accept pushes for an app only from its publisher, so when push is on, Odoo sends each
+                    notification to the <b>Odoo Go push relay</b>, run by Neos Technologies Ltd, which forwards it to
+                    Apple Push Notification service (iPhone, iPad) or Firebase Cloud Messaging (Android). Each
+                    notification contains:
+                </p>
+                <ul style="font-size:15px;line-height:1.65;color:#3b3d42;padding-left:20px;">
                     <li>the phone's push token (device token);</li>
                     <li>the sender's name and the record or channel name;</li>
-                    <li>up to 240 characters of the message as plain text, or only "New message" when message content
-                        is hidden;</li>
-                    <li>the unread count, your Odoo web address and database name, and record ids (user, document,
-                        message or activity) so the app opens the right screen.</li>
+                    <li>up to 240 characters of the message as plain text, or only "New message" when message content is hidden;</li>
+                    <li>the unread count, your Odoo web address and database name, and record ids (user, document, message or activity) so the app opens the right screen.</li>
                 </ul>
-                <p style="margin-bottom:0;">On first use the relay also receives the database UUID, web address and
-                    Odoo version to issue an access key. The relay passes notifications on without storing them; it
-                    keeps only one-way hashes of the database's key and identity, and delivery counters. Its logs
-                    never contain message text. Privacy policy: odoo.neos-technologies.co.uk/privacy</p>
+                <p style="font-size:15px;line-height:1.65;color:#3b3d42;margin-bottom:0;">
+                    On first use the relay also receives the database UUID, web address and Odoo version to issue an
+                    access key. The relay passes notifications on without storing them; it keeps only one-way hashes of
+                    the database's key and identity, and delivery counters, and its logs never contain message text.
+                    Privacy policy: odoo.neos-technologies.co.uk/privacy
+                </p>
             </div>
-            <p>"Connect your phone" contacts no third party: the QR code is drawn on your server, and the code it
-                contains is stored only as a one-way hash until it is used (at most 2 minutes).</p>
-            <p>The sign-in handoff contacts no third party. For at most about 10 minutes Odoo stores the app's PKCE
-                challenge and state, the time, the IP address, the signed-in user and one-way hashes of the code and
-                of the browser cookie; the row is deleted when the code is used.</p>
+        </div>
+        <div class="col-md-5" style="margin-bottom:20px;">
+            <div style="border:1px solid #e4e1da;border-radius:20px;padding:24px 28px;">
+                <h4 style="font-size:19px;font-weight:750;color:#0f1012;">Sign-in and QR codes stay inside your Odoo</h4>
+                <p style="font-size:15px;line-height:1.65;color:#3b3d42;">
+                    <b>Single sign-on</b> contacts no third party and needs no opt-in. The app opens your normal Odoo
+                    login page in the phone's browser; for at most about 10 minutes Odoo stores the app's PKCE challenge
+                    and state, the time, the IP address, the signed-in user and one-way hashes of the one-time code and
+                    of the browser cookie. The row is deleted when the code is used (single use, 120 seconds).
+                </p>
+                <p style="font-size:15px;line-height:1.65;color:#3b3d42;margin-bottom:0;">
+                    <b>"Connect your phone"</b> contacts no third party either: the QR code is drawn on your server and
+                    the code inside it is stored only as a one-way hash until it is used (at most 2 minutes).
+                </p>
+            </div>
         </div>
     </div>
 </section>
 
-<section class="container" style="border-top:1px solid #e5e5e5;padding-top:24px;">
+<section class="container" style="font-family:-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;color:#0f1012;padding-top:40px;">
     <div class="row">
-        <div class="col-md-12">
-            <h3 style="color:#c31432;">Screenshots</h3>
+        <div class="col-md-6" style="margin-bottom:20px;">
+            <h2 style="font-size:28px;font-weight:800;color:#0f1012;margin-bottom:16px;">Compatibility</h2>
+            <table class="table" style="font-size:15px;color:#3b3d42;">
+                <tbody>
+                    <tr><td style="font-weight:700;color:#0f1012;">Odoo versions</td><td>17.0, 18.0, 19.0 and 20.0</td></tr>
+                    <tr><td style="font-weight:700;color:#0f1012;">Editions</td><td>Community and Enterprise</td></tr>
+                    <tr><td style="font-weight:700;color:#0f1012;">Hosting</td><td>Odoo.sh and self-hosted (multiple workers supported)</td></tr>
+                    <tr><td style="font-weight:700;color:#0f1012;">Not supported</td><td>Odoo Online, which does not allow modules with Python code</td></tr>
+                    <tr><td style="font-weight:700;color:#0f1012;">Depends on</td><td>Discuss (<code>mail</code>) and Python <code>requests</code> (shipped with Odoo)</td></tr>
+                    <tr><td style="font-weight:700;color:#0f1012;">Phones</td><td>Go for Odoo on iPhone, iPad and Android</td></tr>
+                </tbody>
+            </table>
         </div>
-        <div class="col-md-12 text-center" style="padding-bottom:16px;">
-            <p><b>Push is off until you opt in: the setting explains what is sent, and where</b></p>
-            <img src="connector_optin_screenshot.png" alt="Opt-in setting with data explanation" class="img-fluid" style="border:1px solid #dddddd;"/>
-        </div>
-        <div class="col-md-12 text-center" style="padding-bottom:16px;">
-            <p><b>Switched on: privacy switch, relay and test notification</b></p>
-            <img src="connector_settings_screenshot.png" alt="Settings when push is on" class="img-fluid" style="border:1px solid #dddddd;"/>
-        </div>
-        <div class="col-md-12 text-center" style="padding-bottom:16px;">
-            <p><b>Send a test notification to your own phone</b></p>
-            <img src="connector_test_screenshot.png" alt="Test notification sent" class="img-fluid" style="border:1px solid #dddddd;"/>
-        </div>
-        <div class="col-md-12 text-center" style="padding-bottom:16px;">
-            <p><b>Connect your phone: scan once, signed in</b></p>
-            <img src="connector_connect_screenshot.png" alt="Connect your phone QR page" class="img-fluid" style="border:1px solid #dddddd;"/>
-        </div>
-        <div class="col-md-12 text-center" style="padding-bottom:16px;">
-            <p><b>Registered phones</b></p>
-            <img src="connector_devices_screenshot.png" alt="Registered devices" class="img-fluid" style="border:1px solid #dddddd;"/>
+        <div class="col-md-6" style="margin-bottom:20px;">
+            <div style="border:1px solid #e4e1da;border-radius:20px;padding:24px 28px;">
+                <p style="color:#c31432;font-size:13px;font-weight:700;letter-spacing:2px;margin-bottom:8px;">PAIRS WELL WITH</p>
+                <h3 style="font-size:22px;font-weight:750;color:#0f1012;">Odoo Go AI</h3>
+                <p style="font-size:15px;line-height:1.6;color:#5d5f66;margin-bottom:0;">
+                    Our second free module lets your team ask Odoo questions in plain language from the same app search
+                    bar, such as "How much have we invoiced this month?", and answers from your live data with each
+                    person's own access rights. Search the Apps store for <b>Odoo Go AI</b>.
+                </p>
+            </div>
         </div>
     </div>
 </section>
 
-<section class="container" style="border-top:1px solid #e5e5e5;padding-top:24px;">
+<section class="container" style="font-family:-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;color:#0f1012;padding-top:32px;">
     <div class="row">
+        <div class="col-12" style="margin-bottom:12px;">
+            <h2 style="font-size:28px;font-weight:800;color:#0f1012;">Questions</h2>
+        </div>
         <div class="col-md-6">
-            <h3 style="color:#c31432;">Requirements</h3>
-            <ul>
-                <li>The <b>Go for Odoo</b> mobile app (iPhone, iPad, Android) on each person's phone, from the phone's
-                    usual app store.</li>
-                <li>Push notifications: outgoing HTTPS from your Odoo server to the Odoo Go push relay, and an
-                    administrator's opt-in.</li>
-                <li>Depends only on Discuss (<code>mail</code>) and the Python <code>requests</code> library (shipped
-                    with Odoo).</li>
-            </ul>
+            <h5 style="font-size:17px;font-weight:750;color:#0f1012;">Do I need this module to use Go for Odoo?</h5>
+            <p style="font-size:15px;line-height:1.6;color:#5d5f66;">No. The app works with any Odoo 17 or later. Without the module it checks for new messages periodically; with it, notifications arrive instantly and single sign-on works with every provider.</p>
+            <h5 style="font-size:17px;font-weight:750;color:#0f1012;">Is anything sent before I switch push on?</h5>
+            <p style="font-size:15px;line-height:1.6;color:#5d5f66;">No. Until an administrator ticks the setting, nothing leaves your database. Single sign-on and "Connect your phone" never need the switch.</p>
+            <h5 style="font-size:17px;font-weight:750;color:#0f1012;">Can people keep message text off their lock screen?</h5>
+            <p style="font-size:15px;line-height:1.6;color:#5d5f66;">Yes. Each person can hide message content, and administrators can hide it for everyone; the notification then says only "New message".</p>
         </div>
         <div class="col-md-6">
-            <h3 style="color:#c31432;">Compatibility</h3>
-            <ul>
-                <li>Odoo 17.0, 18.0, 19.0 and 20.0</li>
-                <li>Community and Enterprise</li>
-                <li>Odoo.sh and self-hosted (multiple workers supported)</li>
-                <li>Not Odoo Online: Odoo Online does not allow modules with Python code</li>
-            </ul>
+            <h5 style="font-size:17px;font-weight:750;color:#0f1012;">Does it work with Google or Microsoft sign-in?</h5>
+            <p style="font-size:15px;line-height:1.6;color:#5d5f66;">Yes. Google and many Microsoft tenants refuse sign-in inside an app's embedded browser, so the module lets the app use your normal Odoo login page in the phone's own browser. Every login method your database uses works.</p>
+            <h5 style="font-size:17px;font-weight:750;color:#0f1012;">What about staging and test copies on odoo.sh?</h5>
+            <p style="font-size:15px;line-height:1.6;color:#5d5f66;">Odoo's database neutralisation deactivates registered phones and forgets the relay key, so a copy never sends notifications to your team's phones.</p>
+            <h5 style="font-size:17px;font-weight:750;color:#0f1012;">What licence is the module under?</h5>
+            <p style="font-size:15px;line-height:1.6;color:#5d5f66;">LGPL-3, open source. You can read every line of what runs on your server.</p>
         </div>
     </div>
 </section>
 
-<section class="container" style="border-top:1px solid #e5e5e5;padding-top:24px;">
+<section class="container" style="font-family:-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;color:#0f1012;padding-top:24px;padding-bottom:32px;">
     <div class="row">
-        <div class="col-md-12">
-            <h3 style="color:#c31432;">Setup</h3>
-            <ol>
-                <li><b>Odoo.sh:</b> add the <code>mobile_push_connector</code> folder (or this repository as a Git
-                    submodule, branch matching your Odoo version) to your repository and push.
-                    <b>Self-hosted:</b> copy the folder into your addons path and restart Odoo.</li>
-                <li><i>Apps &rsaquo; Update Apps List</i>, search "Odoo Go Connector" and click <i>Activate</i>.
-                    Single sign-on in the app works straight away.</li>
-                <li>For push notifications: <i>Settings &rsaquo; General Settings &rsaquo; Odoo Go Connector</i>,
-                    read the explanation, tick <i>Send notifications to phones via the Odoo Go relay</i> and
-                    <i>Save</i>.</li>
-                <li>People connect the app from <i>user menu &rsaquo; Connect your phone</i> (or sign in in the app);
-                    it registers for notifications automatically. Use <i>Send test notification</i> to check your own
-                    phone, and <i>Roll out to your team</i> to tell everyone.</li>
-            </ol>
-            <p>Odoo.sh staging and development copies are neutralised automatically: push is switched off and devices
-                deactivated, so a copy never notifies production users.</p>
-        </div>
-    </div>
-</section>
-
-<section class="container" style="border-top:1px solid #e5e5e5;padding-top:24px;padding-bottom:32px;">
-    <div class="row">
-        <div class="col-md-12 text-center">
-            <p>Free &middot; Licence LGPL-3 &middot; Author: Neos Technologies Ltd</p>
-            <p>Support: <a href="mailto:hello@neos-technologies.co.uk">hello@neos-technologies.co.uk</a></p>
+        <div class="col-12">
+            <div style="border:1px solid #e4e1da;border-radius:20px;padding:28px;" class="text-center">
+                <h3 style="font-size:24px;font-weight:800;color:#0f1012;">Need a hand?</h3>
+                <p style="font-size:16px;color:#5d5f66;margin-bottom:6px;">Questions about setup, privacy or the app? Write to the people who build it.</p>
+                <p style="font-size:18px;font-weight:700;margin-bottom:0;"><a href="mailto:hello@neos-technologies.co.uk" style="color:#c31432;">hello@neos-technologies.co.uk</a></p>
+            </div>
+            <p class="text-center" style="font-size:13px;color:#8a8c93;margin-top:20px;margin-bottom:0;">
+                Go for Odoo is made by Neos Technologies Ltd and is not affiliated with Odoo S.A.
+                The app is shown as "Odoo Go" on the phone. Odoo is a trademark of Odoo S.A.
+            </p>
         </div>
     </div>
 </section>

@@ -36,6 +36,17 @@
             </ul>
         </div>
         <div class="col-md-6">
+            <h5 style="font-weight:700;">"Connect your phone" QR code</h5>
+            <ul>
+                <li>Everyone gets <i>Connect your phone</i> in their user menu: a QR code that signs the app in as
+                    them, without typing a server address or password.</li>
+                <li>Single-use code, valid 2 minutes, refreshed every 90 seconds; generated on your server.</li>
+                <li>Administrators: <i>Roll out to your team</i> gives a printable invite page and, only when you press
+                    Send, a Discuss message to the people or groups you choose.</li>
+                <li>Sends nothing outside your database. Works without the push opt-in.</li>
+            </ul>
+        </div>
+        <div class="col-md-6">
             <h5 style="font-weight:700;">Sign-in through the phone's browser</h5>
             <ul>
                 <li>Google and many Microsoft tenants refuse sign-in inside an app's embedded browser. With this module
@@ -75,6 +86,8 @@
                     keeps only one-way hashes of the database's key and identity, and delivery counters. Its logs
                     never contain message text. Privacy policy: odoo.neos-technologies.co.uk/privacy</p>
             </div>
+            <p>"Connect your phone" contacts no third party: the QR code is drawn on your server, and the code it
+                contains is stored only as a one-way hash until it is used (at most 2 minutes).</p>
             <p>The sign-in handoff contacts no third party. For at most about 10 minutes Odoo stores the app's PKCE
                 challenge and state, the time, the IP address, the signed-in user and one-way hashes of the code and
                 of the browser cookie; the row is deleted when the code is used.</p>
@@ -88,7 +101,7 @@
             <h3 style="color:#c31432;">Screenshots</h3>
         </div>
         <div class="col-md-12 text-center" style="padding-bottom:16px;">
-            <p><b>Off until you opt in: the setting explains what is sent, and where</b></p>
+            <p><b>Push is off until you opt in: the setting explains what is sent, and where</b></p>
             <img src="connector_optin_screenshot.png" alt="Opt-in setting with data explanation" class="img-fluid" style="border:1px solid #dddddd;"/>
         </div>
         <div class="col-md-12 text-center" style="padding-bottom:16px;">
@@ -98,6 +111,10 @@
         <div class="col-md-12 text-center" style="padding-bottom:16px;">
             <p><b>Send a test notification to your own phone</b></p>
             <img src="connector_test_screenshot.png" alt="Test notification sent" class="img-fluid" style="border:1px solid #dddddd;"/>
+        </div>
+        <div class="col-md-12 text-center" style="padding-bottom:16px;">
+            <p><b>Connect your phone: scan once, signed in</b></p>
+            <img src="connector_connect_screenshot.png" alt="Connect your phone QR page" class="img-fluid" style="border:1px solid #dddddd;"/>
         </div>
         <div class="col-md-12 text-center" style="padding-bottom:16px;">
             <p><b>Registered phones</b></p>
@@ -144,8 +161,9 @@
                 <li>For push notifications: <i>Settings &rsaquo; General Settings &rsaquo; Odoo Go Connector</i>,
                     read the explanation, tick <i>Send notifications to phones via the Odoo Go relay</i> and
                     <i>Save</i>.</li>
-                <li>People sign in to the app on their phone; it registers for notifications automatically. Use
-                    <i>Send test notification</i> to check your own phone.</li>
+                <li>People connect the app from <i>user menu &rsaquo; Connect your phone</i> (or sign in in the app);
+                    it registers for notifications automatically. Use <i>Send test notification</i> to check your own
+                    phone, and <i>Roll out to your team</i> to tell everyone.</li>
             </ol>
             <p>Odoo.sh staging and development copies are neutralised automatically: push is switched off and devices
                 deactivated, so a copy never notifies production users.</p>

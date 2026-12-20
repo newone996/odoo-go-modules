@@ -66,6 +66,11 @@ class MobilePushDevice(models.Model):
             # sign-in handoffs (DESIGN §12.1) are only touched by the routes, with sudo; admins may look
             {"id": "access_odoo_go_auth_handoff_system", "name": "odoo.go.auth.handoff system (read only)",
              "model": "odoo.go.auth.handoff", "group": "base.group_system", "operation": "r"},
+            # connect-your-phone codes (DESIGN §14.1): routes only, with sudo; admins may look
+            {"id": "access_odoo_go_connect_code_system", "name": "odoo.go.connect.code system (read only)",
+             "model": "odoo.go.connect.code", "group": "base.group_system", "operation": "r"},
+            {"id": "access_odoo_go_rollout_system", "name": "odoo.go.rollout system",
+             "model": "odoo.go.rollout", "group": "base.group_system", "operation": "crud"},
         ])
         return True
 

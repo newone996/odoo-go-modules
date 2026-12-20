@@ -1,0 +1,152 @@
+<section class="container">
+    <div class="row">
+        <div class="col-md-12 text-center" style="padding-top:32px;padding-bottom:16px;">
+            <h2 style="color:#c31432;font-weight:700;">Odoo Go AI</h2>
+            <h4 style="color:#1d1f23;font-weight:400;">Ask your Odoo anything, in plain language, from your phone</h4>
+            <p style="color:#5c5f66;margin-top:16px;">
+                "How much have we invoiced this month?" &middot; "Which quotes over 10,000 are still open?" &middot;
+                "Who has the most overdue activities?"
+            </p>
+            <p style="color:#5c5f66;">
+                The server side of "Ask AI" in <b>Go for Odoo</b>, a native mobile app for iPhone, iPad and Android
+                (shown as "Odoo Go" on the phone) by Neos Technologies Ltd.
+                Not affiliated with or endorsed by Odoo S.A. or OpenAI.
+            </p>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-12 text-center" style="padding-bottom:24px;">
+            <img src="cover.png" alt="Odoo Go AI" class="img-fluid" style="border:1px solid #dddddd;border-radius:8px;"/>
+        </div>
+    </div>
+</section>
+
+<section class="container" style="border-top:1px solid #e5e5e5;padding-top:24px;">
+    <div class="row">
+        <div class="col-md-12">
+            <h3 style="color:#c31432;">What it does</h3>
+        </div>
+        <div class="col-md-6">
+            <h5 style="font-weight:700;">Real answers from your live data</h5>
+            <ul>
+                <li>Type a question in the app's search bar and get the answer in seconds</li>
+                <li>Totals are computed by the database over all matching records, never guessed</li>
+                <li>Every answer says what was counted: period, document states, amounts with or without tax</li>
+                <li>Key figures, links to the records and "Open these records" buttons</li>
+                <li>"How I worked this out" lists each lookup that was made</li>
+                <li>Invoicing, sales, CRM, purchases, stock, projects, timesheets, activities, custom fields and
+                    Studio models; follow-up questions; the person's own language and time zone</li>
+            </ul>
+        </div>
+        <div class="col-md-6">
+            <h5 style="font-weight:700;">Safe by design</h5>
+            <ul>
+                <li><b>Each person sees only what they can see in Odoo:</b> every lookup runs as the person who asked,
+                    with their access rights, record rules, company rules and field restrictions.</li>
+                <li><b>Read-only:</b> it cannot create, change, delete or send anything.</li>
+                <li><b>Secrets blocked for everyone:</b> system parameters, API keys, passwords, tokens, 2FA, file
+                    contents and outgoing e-mail bodies.</li>
+                <li><b>Limits per question</b> (lookups, time, tokens) keep costs predictable.</li>
+                <li><b>Usage log</b> for administrators; question text is kept only if you switch that on.</li>
+                <li>You choose which user groups may use it (default: internal users).</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="container" style="border-top:1px solid #e5e5e5;padding-top:24px;">
+    <div class="row">
+        <div class="col-md-12">
+            <h3 style="color:#c31432;">External service and the data it receives</h3>
+            <div style="border:1px solid #c31432;border-radius:8px;padding:16px;margin-bottom:16px;">
+                <p><b>Odoo Go AI uses an external service, OpenAI, with your company's own API key.</b> Nothing is sent
+                    until an administrator adds a key in <i>Settings &rsaquo; Odoo Go AI</i>, where the following is
+                    explained before the key is entered. For each question, your Odoo server sends to OpenAI
+                    (api.openai.com):</p>
+                <ul>
+                    <li>the question and the earlier questions and answers of that conversation;</li>
+                    <li>the asking person's name, language, time zone and companies, today's date, the Odoo version and
+                        the list of installed apps;</li>
+                    <li>the data the read-only lookups return (field lists, record names and values, counts and
+                        totals), limited to what that person may read in Odoo.</li>
+                </ul>
+                <p style="margin-bottom:0;">Requests are sent with <code>store: false</code> and billed by OpenAI to
+                    your account; OpenAI's API terms apply. Neos Technologies Ltd receives nothing: not your questions,
+                    your data or your key. The key stays on your Odoo server and is never sent to phones.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container" style="border-top:1px solid #e5e5e5;padding-top:24px;">
+    <div class="row">
+        <div class="col-md-12">
+            <h3 style="color:#c31432;">Screenshots</h3>
+        </div>
+        <div class="col-md-12 text-center" style="padding-bottom:16px;">
+            <p><b>Settings explain what is sent to OpenAI before you add a key</b></p>
+            <img src="ai_settings_screenshot.png" alt="Odoo Go AI settings" class="img-fluid" style="border:1px solid #dddddd;"/>
+        </div>
+        <div class="col-md-12 text-center" style="padding-bottom:16px;">
+            <p><b>Test the connection with your key</b></p>
+            <img src="ai_test_screenshot.png" alt="Connection test answered by OpenAI" class="img-fluid" style="border:1px solid #dddddd;"/>
+        </div>
+        <div class="col-md-12 text-center" style="padding-bottom:16px;">
+            <p><b>Usage log: who asked, when, lookups and tokens (no question text unless you switch it on)</b></p>
+            <img src="ai_log_screenshot.png" alt="Ask AI usage log" class="img-fluid" style="border:1px solid #dddddd;"/>
+        </div>
+    </div>
+</section>
+
+<section class="container" style="border-top:1px solid #e5e5e5;padding-top:24px;">
+    <div class="row">
+        <div class="col-md-6">
+            <h3 style="color:#c31432;">Requirements</h3>
+            <ul>
+                <li>The <b>Go for Odoo</b> mobile app (iPhone, iPad, Android) on each person's phone, from the phone's
+                    usual app store.</li>
+                <li>An OpenAI API key for your company (usage is billed by OpenAI to that account).</li>
+                <li>Outgoing HTTPS from your Odoo server to api.openai.com.</li>
+                <li>Depends only on <code>base_setup</code> and the Python <code>requests</code> library (shipped with
+                    Odoo).</li>
+            </ul>
+        </div>
+        <div class="col-md-6">
+            <h3 style="color:#c31432;">Compatibility</h3>
+            <ul>
+                <li>Odoo 17.0, 18.0, 19.0 and 20.0</li>
+                <li>Community and Enterprise</li>
+                <li>Odoo.sh and self-hosted</li>
+                <li>Not Odoo Online: Odoo Online does not allow modules with Python code</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="container" style="border-top:1px solid #e5e5e5;padding-top:24px;">
+    <div class="row">
+        <div class="col-md-12">
+            <h3 style="color:#c31432;">Setup</h3>
+            <ol>
+                <li><b>Odoo.sh:</b> add the <code>odoo_go_ai</code> folder (or this repository as a Git submodule,
+                    branch matching your Odoo version) to your repository and push.
+                    <b>Self-hosted:</b> copy the folder into your addons path and restart Odoo.</li>
+                <li><i>Apps &rsaquo; Update Apps List</i>, search "Odoo Go AI" and click <i>Activate</i>.</li>
+                <li><i>Settings &rsaquo; Odoo Go AI</i>: read what is sent to OpenAI, paste your OpenAI API key,
+                    <i>Save</i>, then <i>Test the connection</i>. Choose who may use it.</li>
+                <li>People sign in to the app on their phone and type a question in the search bar.</li>
+            </ol>
+            <p>Odoo.sh staging and development copies are neutralised automatically: the API key is removed, so a copy
+                never spends your OpenAI credit.</p>
+        </div>
+    </div>
+</section>
+
+<section class="container" style="border-top:1px solid #e5e5e5;padding-top:24px;padding-bottom:32px;">
+    <div class="row">
+        <div class="col-md-12 text-center">
+            <p>Free &middot; Licence LGPL-3 &middot; Author: Neos Technologies Ltd</p>
+            <p>Support: <a href="mailto:hello@neos-technologies.co.uk">hello@neos-technologies.co.uk</a></p>
+        </div>
+    </div>
+</section>

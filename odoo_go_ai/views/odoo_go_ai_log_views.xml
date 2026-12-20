@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_odoo_go_ai_log_form" model="ir.ui.view">
+        <field name="name">odoo_go.ai.log.form</field>
+        <field name="model">odoo_go.ai.log</field>
+        <field name="arch" type="xml">
+            <form string="Ask AI usage" create="false" edit="false">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="create_date" string="Date"/>
+                            <field name="user_id"/>
+                            <field name="company_id"/>
+                            <field name="status"/>
+                            <field name="error" invisible="not error"/>
+                        </group>
+                        <group>
+                            <field name="model_name"/>
+                            <field name="tool_count"/>
+                            <field name="duration"/>
+                            <field name="input_tokens"/>
+                            <field name="output_tokens"/>
+                        </group>
+                    </group>
+                    <group string="Question" invisible="not question">
+                        <field name="question" nolabel="1" colspan="2"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_odoo_go_ai_log_pivot" model="ir.ui.view">
+        <field name="name">odoo_go.ai.log.pivot</field>
+        <field name="model">odoo_go.ai.log</field>
+        <field name="arch" type="xml">
+            <pivot string="Ask AI usage">
+                <field name="user_id" type="row"/>
+                <field name="create_date" interval="month" type="col"/>
+                <field name="input_tokens" type="measure"/>
+                <field name="output_tokens" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_odoo_go_ai_log_search" model="ir.ui.view">
+        <field name="name">odoo_go.ai.log.search</field>
+        <field name="model">odoo_go.ai.log</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="user_id"/>
+                <field name="question"/>
+                <filter name="errors" string="Errors" domain="[('status', 'in', ('upstream', 'error'))]"/>
+                <filter name="limited" string="Limit reached" domain="[('limited', '=', True)]"/>
+                <separator/>
+                <filter name="group_user" string="User" context="{'group_by': 'user_id'}"/>
+                <filter name="group_month" string="Month" context="{'group_by': 'create_date:month'}"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- List view and window action differ between versions (<tree>/"tree" in 17, <list>/"list" in 18+). -->
+    <function model="odoo_go.ai.log" name="_load_version_specific_views"/>
+</odoo>

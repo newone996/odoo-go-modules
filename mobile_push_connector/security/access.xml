@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Odoo 20 replaced ir.model.access and ir.rule with ir.access, and a manifest cannot load files per version,
+         so the access records are written for the running version by code (compat.setup_access). -->
+    <function model="mobile.push.device" name="_setup_access"/>
+</odoo>

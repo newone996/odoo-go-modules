@@ -125,7 +125,7 @@ instead of instant push, and Ask AI on live data needs the module, so it is not 
 ## Get the app: Odoo Go
 
 Odoo Go is a native app for **iPhone, iPad and Android**, for Odoo 17, 18, 19 and 20, Community and
-Enterprise, on Odoo Online, odoo.sh or your own server. Every feature is **free for 14 days, then £7.99 once**:
+Enterprise, on Odoo Online, odoo.sh or your own server. Every feature comes with a **free trial (7 days on Android), then £7.99 once**:
 no subscription, no per-user fees.
 
 **Android: out now on Google Play** (listed there as “Go for Odoo”). iPhone and iPad: coming soon to the App Store.

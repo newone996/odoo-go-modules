@@ -21,7 +21,7 @@ Odoo Go is made by Neos Technologies Ltd and is not affiliated with or endorsed 
 """,
     # Odoo prefixes a bare version with the series (17.0/18.0/19.0) automatically.
     # tools/make_release_branches.sh rewrites it to e.g. "18.0.1.0.0" for apps.odoo.com.
-    "version": "18.0.1.1.1",
+    "version": "18.0.1.1.2",
     "category": "Productivity/Discuss",
     "author": "Neos Technologies Ltd",
     "maintainer": "Neos Technologies Ltd",

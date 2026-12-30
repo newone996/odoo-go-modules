@@ -92,7 +92,7 @@ class OdooGoRollout(models.TransientModel):
     _description = "Odoo Go: roll out to your team"
 
     def _default_message(self):
-        return _("Our company uses the Go for Odoo app on phones (iPhone and Android) for Odoo messages, activities "
+        return _("Our company uses the Odoo Go app on phones (iPhone and Android) for Odoo messages, activities "
                  "and records on the go.\n\nTo connect your phone: in Odoo, open your user menu (your picture, top "
                  "right) and choose \"Connect your phone\", then scan the code with your phone's camera. If the app "
                  "is not installed yet, the code takes you to it; scan again after installing.")

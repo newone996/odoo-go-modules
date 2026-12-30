@@ -1,0 +1,50 @@
+// Neos Backend Theme: the sign-in, sign-up and reset-password pages.
+// Without the Website app (web.login_layout) the page gets the full treatment; with Website installed, only the form
+// card is refined and the website's own colours are kept.
+
+body:has(.o_database_list .oe_login_form, .o_database_list .oe_signup_form, .o_database_list .oe_reset_password_form) {
+    background: radial-gradient(1200px 600px at 50% -10%, rgba($neos-accent, .10), transparent 70%), $o-gray-100 !important;
+    min-height: 100%;
+}
+body .card.o_database_list {
+    background: $o-white !important;
+    max-width: 380px !important;
+    margin-top: 6vh;
+    border: 1px solid $o-gray-200 !important;
+    border-radius: 16px !important;
+    overflow: hidden;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, .05), 0 16px 40px rgba(16, 24, 40, .10);
+    > .card-body {
+        padding: 2rem 2rem 1.5rem;
+    }
+}
+.oe_login_form, .oe_signup_form, .oe_reset_password_form {
+    .form-control {
+        border-radius: 8px;
+        padding: .55rem .75rem;
+        &:focus {
+            border-color: $neos-accent;
+            box-shadow: 0 0 0 3px rgba($neos-accent, .15);
+        }
+    }
+    .form-label, .col-form-label {
+        font-weight: 500;
+    }
+    .btn {
+        border-radius: 8px;
+    }
+    .oe_login_buttons .btn-primary {
+        padding: .6rem 1rem;
+        font-weight: 600;
+    }
+}
+.oe_website_login_container {
+    max-width: 420px;
+    margin: 2rem auto;
+    .oe_login_form, .oe_signup_form, .oe_reset_password_form {
+        padding: 2rem;
+        border: 1px solid rgba(0, 0, 0, .08);
+        border-radius: 16px;
+        box-shadow: 0 16px 40px rgba(16, 24, 40, .08);
+    }
+}

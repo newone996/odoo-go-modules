@@ -1,0 +1,17 @@
+// Neos Backend Theme: loaded just after Odoo's primary_variables.scss and before the component *.variables.scss
+// files, so Odoo's own greys (which a dark theme may invert) are available here.
+// "light" top bar: dark text, a hairline under it, the accent only for what is active.
+// "accent" top bar: Odoo's own coloured bar, in the chosen accent.
+
+$neos-light-navbar: $neos-navbar == 'light';
+$o-navbar-background: if($neos-light-navbar, $o-view-background-color, $o-brand-odoo) !default;
+$o-navbar-border-bottom: 1px solid if($neos-light-navbar, $o-gray-200, darken($o-brand-odoo, 10%)) !default;
+$o-navbar-entry-color: if($neos-light-navbar, $o-gray-700, rgba($o-white, .9)) !default;
+$o-navbar-entry-color--hover: if($neos-light-navbar, $o-gray-900, $o-white) !default;
+$o-navbar-entry-bg--hover: if($neos-light-navbar, rgba($o-gray-900, .06), rgba($o-black, .08)) !default;
+$o-navbar-entry-color--active: if($neos-light-navbar, $o-gray-900, $o-white) !default;
+$o-navbar-entry-bg--active: if($neos-light-navbar, rgba($neos-accent, .10), rgba($o-black, .12)) !default;
+$o-navbar-brand-color: if($neos-light-navbar, $o-gray-900, rgba($o-white, .95)) !default;
+$o-navbar-badge-bg: if($neos-light-navbar, $neos-accent, $o-white) !default;
+$o-navbar-badge-color: if($neos-light-navbar, $o-white, $neos-accent) !default;
+$o-navbar-badge-text-shadow: none !default;

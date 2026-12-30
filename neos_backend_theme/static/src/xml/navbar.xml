@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Neos Backend Theme: app icons in the apps menu (Community's apps menu is a plain list of names). -->
+<templates xml:space="preserve">
+    <t t-inherit="web.NavBar.AppsMenu" t-inherit-mode="extension">
+        <xpath expr="//Dropdown" position="attributes">
+            <attribute name="menuClass">'o_neos_apps_menu'</attribute>
+        </xpath>
+        <xpath expr="//DropdownItem" position="attributes">
+            <attribute name="t-out"/>
+        </xpath>
+        <xpath expr="//DropdownItem" position="inside">
+            <img t-if="app.webIconData" class="o_neos_app_icon" alt=""
+                 t-att-src="(app.webIconData.startsWith('data:') || app.webIconData.startsWith('/')) ? app.webIconData : ((app.webIconData.startsWith('P') ? 'data:image/svg+xml;base64,' : 'data:image/png;base64,') + app.webIconData)"/>
+            <span t-else="" class="o_neos_app_icon o_neos_app_icon_placeholder" aria-hidden="true" t-out="app.name and app.name[0]"/>
+            <span class="o_neos_app_name" t-out="app.name"/>
+        </xpath>
+    </t>
+</templates>

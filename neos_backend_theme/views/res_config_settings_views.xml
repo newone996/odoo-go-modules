@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.neos_backend_theme</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base_setup.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@name='companies_setting_container']" position="after">
+                <block title="Backend theme" name="neos_backend_theme_setting_container">
+                    <setting id="neos_theme_accent" string="Accent colour"
+                             help="Buttons, links, the active menu and selections use this colour.">
+                        <field name="neos_theme_preset" class="o_light_label" widget="radio"/>
+                        <div invisible="neos_theme_preset != 'custom'" class="mt-2">
+                            <field name="neos_theme_custom_color" widget="color" class="d-inline-block w-auto p-0 m-0"
+                                   required="neos_theme_preset == 'custom'"/>
+                            <field name="neos_theme_custom_color" class="d-inline-block w-auto ms-2" placeholder="#1D64D8"/>
+                        </div>
+                    </setting>
+                    <setting id="neos_theme_navbar" string="Top bar"
+                             help="A light bar with the accent only on what is active, or Odoo's coloured bar.">
+                        <field name="neos_theme_navbar" class="o_light_label" widget="radio"/>
+                    </setting>
+                    <setting id="neos_theme_compact" string="Compact density"
+                             help="Tighter list rows and form spacing to fit more on screen.">
+                        <field name="neos_theme_compact"/>
+                    </setting>
+                    <setting id="neos_theme_about" string="Neos Backend Theme"
+                             help="Free and open source (LGPL-3) by Neos Technologies. Changes apply after saving and reloading the page.">
+                        <div class="text-muted small mt-1">
+                            Pairs with the Odoo Go mobile app for iPhone, iPad and Android.
+                            <a href="https://odoo.neos-technologies.co.uk/get?s=theme" target="_blank" rel="noopener">Get Odoo Go</a>
+                        </div>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

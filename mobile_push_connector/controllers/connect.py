@@ -94,7 +94,7 @@ class OdooGoConnectController(http.Controller):
 <div class="meta">%(as_label)s <b>%(name)s</b><br/>%(server_label)s <b>%(server)s</b><br/>%(db_label)s <b>%(db)s</b></div>
 <p class="warn">%(warn)s</p></div></div>""" % {
             "title": html.escape(_("Connect your phone")),
-            "sub": html.escape(_("Sign in to the Go for Odoo app on your phone without typing anything.")),
+            "sub": html.escape(_("Sign in to the Odoo Go app on your phone without typing anything.")),
             "svg": svg,
             "refresh": html.escape(_("The code refreshes every 90 seconds.")),
             "s1": html.escape(_("Open your phone's camera (or, in the app: Add account › Scan the QR code from Odoo).")),
@@ -145,10 +145,10 @@ var iv=setInterval(tick,1000);t.textContent=fmt.replace('%%s',left);})();
 <div class="meta">%(server_label)s <b>%(server)s</b><br/>%(db_label)s <b>%(db)s</b><br/>%(link_label)s
 <code>%(link)s</code></div>
 <div class="print"><button type="button" onclick="window.print()">%(print)s</button></div></div></div>""" % {
-            "title": html.escape(_("Get your team on Go for Odoo")),
+            "title": html.escape(_("Get your team on Odoo Go")),
             "sub": html.escape(_("Print this page or share the link: it fills in this database's address in the app.")),
             "svg": qr_svg(link, title=_("Invite QR code")),
-            "s1": html.escape(_("Scan this code with your phone camera to install Go for Odoo (iPhone or Android).")),
+            "s1": html.escape(_("Scan this code with your phone camera to install Odoo Go (iPhone or Android).")),
             "s2": html.escape(_("Open the app: this database's address is filled in for you.")),
             "s3": html.escape(_("Fastest: in Odoo on a computer, open your user menu (your picture, top right) › "
                                 "Connect your phone, and scan that code to sign in without typing.")),
@@ -157,7 +157,7 @@ var iv=setInterval(tick,1000);t.textContent=fmt.replace('%%s',left);})();
             "link_label": html.escape(_("Invite link:")), "link": html.escape(link),
             "print": html.escape(_("Print")),
         }
-        return _html_page(_("Get your team on Go for Odoo"), body)
+        return _html_page(_("Get your team on Odoo Go"), body)
 
     @http.route("/odoo_go/auth/exchange_qr", type=JSON, auth="public", methods=["POST"], csrf=False, sitemap=False)
     def exchange_qr(self, code=None, **kw):

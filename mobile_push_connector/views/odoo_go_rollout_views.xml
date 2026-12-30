@@ -6,7 +6,7 @@
         <field name="arch" type="xml">
             <form string="Roll out Odoo Go to your team">
                 <div class="alert alert-info" role="status">
-                    Everyone can sign in to the Go for Odoo app by scanning the code under
+                    Everyone can sign in to the Odoo Go app by scanning the code under
                     <b>user menu › Connect your phone</b>. Print or share the team page, and/or send people a
                     Discuss message telling them how. Nothing is sent until you press <b>Send message</b>.
                 </div>

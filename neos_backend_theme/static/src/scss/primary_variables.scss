@@ -1,0 +1,24 @@
+// Neos Backend Theme: loaded just before Odoo's primary_variables.scss. Odoo declares its variables with !default,
+// so these values become the defaults every later shade is computed from (buttons, links, focus, selection...).
+
+$neos-accent: #714B67 !default;
+$neos-navbar: 'light' !default;
+$neos-density: 'comfortable' !default;
+
+// = Brand: one accent everywhere
+$o-community-color: $neos-accent !default;
+$o-enterprise-color: $neos-accent !default;
+$o-enterprise-action-color: $neos-accent !default;
+$o-brand-odoo: $neos-accent !default;
+$o-brand-primary: $neos-accent !default;
+
+// = Type: Inter (bundled, SIL OFL 1.1), falling back to the system UI fonts and Odoo's unicode support font
+$neos-font-stack: ("Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Ubuntu,
+    "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji");
+$o-font-family-sans-serif: o-add-unicode-support-font($neos-font-stack) !default;
+$o-headings-font-family: o-add-unicode-support-font($neos-font-stack) !default;
+
+// = Shapes: slightly softer corners
+$o-border-radius: o-to-rem(6px) !default;
+$o-border-radius-sm: o-to-rem(4px) !default;
+$o-border-radius-lg: o-to-rem(10px) !default;

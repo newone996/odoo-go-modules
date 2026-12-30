@@ -1,12 +1,12 @@
 # Part of Odoo Go AI. See LICENSE file for full copyright and licensing details.
 {
     "name": "Odoo Go AI",
-    "summary": "Ask your Odoo questions in plain language from the Go for Odoo mobile app and get answers from "
+    "summary": "Ask your Odoo questions in plain language from the Odoo Go mobile app and get answers from "
                "your live data, read-only. Uses an external service (OpenAI) with your own API key: the question and "
                "the records needed to answer it are sent to OpenAI once an admin adds a key",
     "description": """
-Natural-language questions about the whole Odoo database from the Go for Odoo mobile app (iOS and Android,
-shown as "Odoo Go" on the phone), e.g. "how much have we invoiced this month?".
+Natural-language questions about the whole Odoo database from the Odoo Go mobile app (iOS and Android),
+e.g. "how much have we invoiced this month?".
 
 * Uses an EXTERNAL SERVICE, OpenAI, with the company's own API key: nothing is sent until an administrator adds a
   key in Settings. Then each question (and the earlier turns of that conversation), the asking person's name,

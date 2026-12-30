@@ -2,7 +2,7 @@
 
 Companion module for the Odoo Go mobile app (iOS and Android): **push notifications** and **sign-in through the
 phone's browser**, so single sign-on (Google, Microsoft, Odoo.com or any OAuth provider, passkeys, 2FA) works in the
-app (Go for Odoo in the stores, "Odoo Go" on the phone). (Display name until 1.0.x: "Mobile Push Connector"; the
+app. (Display name until 1.0.x: "Mobile Push Connector"; the
 technical name is unchanged.)
 
 > **Push is opt-in.** After installation nothing is sent outside the database until an administrator ticks

@@ -38,6 +38,13 @@ Discuss. These modules add the parts that need a little help from the server:
 |---|---|---|---|---|
 | [Odoo Go Connector](mobile_push_connector/README.md) | `mobile_push_connector` | 17.0.1.1.1 | Push notifications (opt-in, via the Odoo Go push relay), single sign-on through the phone's browser, "Connect your phone" QR codes and team roll-out | `mail` |
 | [Odoo Go AI](odoo_go_ai/README.md) | `odoo_go_ai` | 17.0.1.0.1 | Ask AI: plain-language questions about your data, answered with your own OpenAI key (read-only) | `base_setup` |
+| [Neos Backend Theme](neos_backend_theme/README.md) | `neos_backend_theme` | 17.0.1.0.0 | Free backend theme: light top bar, apps menu with icons, softer cards and lists, Inter font, polished sign-in page, one accent colour from Settings | `base_setup`, `web` |
+
+**Bonus: [Neos Backend Theme](neos_backend_theme/README.md)**, a free theme that makes the Odoo web client sleeker and calmer
+(light top bar, app icon menu, soft cards and lists, the Inter font, one accent colour you choose). It works with or
+without the Odoo Go modules.
+
+<p align="center"><img src="neos_backend_theme/static/description/cover.png" alt="Neos Backend Theme: make Odoo look nicer" width="70%"></p>
 
 Both are optional. The app works with any Odoo 17–20 database without them; install them to get instant push,
 browser single sign-on and Ask AI. Full details are in each module's README.

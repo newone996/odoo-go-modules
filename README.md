@@ -1,4 +1,4 @@
-# Odoo Go modules: free push notifications, single sign-on and Ask AI for the Go for Odoo mobile app
+# Odoo Go modules: free push notifications, single sign-on and Ask AI for the Odoo Go mobile app
 
 [![License: LGPL-3](https://img.shields.io/badge/license-LGPL--3-blue.svg)](LICENSE)
 [![Odoo 17 | 18 | 19 | 20](https://img.shields.io/badge/Odoo-17%20%7C%2018%20%7C%2019%20%7C%2020-714B67.svg)](#supported-versions)
@@ -9,10 +9,10 @@
 **This branch: Odoo 18.0** · other branches: [17.0](https://github.com/newone996/odoo-go-modules/tree/17.0) · [18.0](https://github.com/newone996/odoo-go-modules/tree/18.0) · [19.0](https://github.com/newone996/odoo-go-modules/tree/19.0) · [20.0](https://github.com/newone996/odoo-go-modules/tree/20.0)
 
 Two free, open-source (LGPL-3) Odoo modules that turn your Odoo server into the perfect back end for
-**[Go for Odoo](https://odoo.neos-technologies.co.uk)**, the native iPhone, iPad and Android app for Odoo 17, 18,
-19 and 20, Community and Enterprise. On the phone the app is called **Odoo Go**.
+**[Odoo Go](https://odoo.neos-technologies.co.uk)**, the native iPhone, iPad and Android app for Odoo 17, 18,
+19 and 20, Community and Enterprise.
 
-Go for Odoo is the best way to run Odoo from your phone: real native lists, kanban boards, calendars, pivot tables,
+Odoo Go is the best way to run Odoo from your phone: real native lists, kanban boards, calendars, pivot tables,
 editable order lines, barcode scanning (on Community too), timesheets with a timer, chatter, Inbox, Activities and
 Discuss. These modules add the parts that need a little help from the server:
 
@@ -25,7 +25,7 @@ Discuss. These modules add the parts that need a little help from the server:
   answered read-only with your own OpenAI key and the asking user's own access rights.
 
 <p align="center">
-  <img src="mobile_push_connector/static/description/cover.png" alt="Odoo Go Connector: instant notifications and one-tap sign-in for the Go for Odoo app" width="49%">
+  <img src="mobile_push_connector/static/description/cover.png" alt="Odoo Go Connector: instant notifications and one-tap sign-in for the Odoo Go app" width="49%">
   <img src="odoo_go_ai/static/description/cover.png" alt="Odoo Go AI: ask your Odoo questions in plain language" width="49%">
 </p>
 
@@ -45,10 +45,10 @@ browser single sign-on and Ask AI. Full details are in each module's README.
 ## Screenshots
 
 <p align="center">
-  <img src="https://odoo.neos-technologies.co.uk/odoo-go/v2/iphone-home-light.webp" alt="Go for Odoo home screen on iPhone: overdue, due today, unread inbox and every Odoo app" width="24%">
-  <img src="https://odoo.neos-technologies.co.uk/odoo-go/v2/iphone-sales-order-light.webp" alt="Editing a sales order natively in Go for Odoo" width="24%">
-  <img src="https://odoo.neos-technologies.co.uk/odoo-go/v2/iphone-barcode-transfer-light.webp" alt="Barcode scanning a transfer in Go for Odoo, on Community or Enterprise" width="24%">
-  <img src="https://odoo.neos-technologies.co.uk/odoo-go/v2/iphone-ask-ai.webp" alt="Ask AI in Go for Odoo, answered from live Odoo data" width="24%">
+  <img src="https://odoo.neos-technologies.co.uk/odoo-go/v2/iphone-home-light.webp" alt="Odoo Go home screen on iPhone: overdue, due today, unread inbox and every Odoo app" width="24%">
+  <img src="https://odoo.neos-technologies.co.uk/odoo-go/v2/iphone-sales-order-light.webp" alt="Editing a sales order natively in Odoo Go" width="24%">
+  <img src="https://odoo.neos-technologies.co.uk/odoo-go/v2/iphone-barcode-transfer-light.webp" alt="Barcode scanning a transfer in Odoo Go, on Community or Enterprise" width="24%">
+  <img src="https://odoo.neos-technologies.co.uk/odoo-go/v2/iphone-ask-ai.webp" alt="Ask AI in Odoo Go, answered from live Odoo data" width="24%">
 </p>
 
 <p align="center">
@@ -92,7 +92,7 @@ push relay must be allowed for push. Multiple workers are fine.
 
 ### Odoo Online (yourcompany.odoo.com)
 
-Odoo Online does not allow third-party modules, and **there is nothing to install**: Go for Odoo works with Odoo
+Odoo Online does not allow third-party modules, and **there is nothing to install**: Odoo Go works with Odoo
 Online out of the box (just type your company name to sign in). Notifications then arrive through periodic checks
 instead of instant push, and Ask AI on live data needs the module, so it is not available there.
 
@@ -122,24 +122,24 @@ instead of instant push, and Ask AI on live data needs the module, so it is not 
   needed to answer it (only what the asking user may read) go to OpenAI under that key. Neos never sees the
   questions or the data.
 
-## Get the app: Go for Odoo
+## Get the app: Odoo Go
 
-Go for Odoo is a native app for **iPhone, iPad and Android**, for Odoo 17, 18, 19 and 20, Community and
+Odoo Go is a native app for **iPhone, iPad and Android**, for Odoo 17, 18, 19 and 20, Community and
 Enterprise, on Odoo Online, odoo.sh or your own server. Every feature is **free for 14 days, then £7.99 once**:
 no subscription, no per-user fees.
 
-**Android: out now on Google Play.** iPhone and iPad: coming soon to the App Store.
+**Android: out now on Google Play** (listed there as “Go for Odoo”). iPhone and iPad: coming soon to the App Store.
 
 [![Get it on Google Play](https://img.shields.io/badge/Get_it_on-Google_Play-c31432?style=for-the-badge&logo=googleplay&logoColor=white)](https://odoo.neos-technologies.co.uk/get?s=github)
 ![iPhone: coming soon](https://img.shields.io/badge/iPhone-coming_soon-555555?style=for-the-badge&logo=apple&logoColor=white)
 
-- [Go for Odoo: the native Odoo app for iPhone, iPad and Android](https://odoo.neos-technologies.co.uk)
+- [Odoo Go: the native Odoo app for iPhone, iPad and Android](https://odoo.neos-technologies.co.uk)
 - [All features](https://odoo.neos-technologies.co.uk/features)
 - [Barcode scanning for Odoo, on Community and Enterprise](https://odoo.neos-technologies.co.uk/barcode)
 - [Timesheets with a week view and task timer](https://odoo.neos-technologies.co.uk/timesheets)
 - [A mobile app for Odoo Community edition](https://odoo.neos-technologies.co.uk/community-edition)
 - [Pricing](https://odoo.neos-technologies.co.uk/pricing)
-- [How Go for Odoo compares with other Odoo mobile apps](https://odoo.neos-technologies.co.uk/compare)
+- [How Odoo Go compares with other Odoo mobile apps](https://odoo.neos-technologies.co.uk/compare)
 - [Guides](https://odoo.neos-technologies.co.uk/guides) · [Odoo mobile FAQ](https://odoo.neos-technologies.co.uk/guides/odoo-mobile-faq)
 
 ## Licence

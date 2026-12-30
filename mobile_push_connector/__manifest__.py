@@ -2,10 +2,10 @@
 {
     "name": "Odoo Go Connector",
     "summary": "Instant push notifications, replies from the notification and one-tap single sign-on for the "
-               "Go for Odoo mobile app (iPhone, iPad, Android). Push is opt-in and uses an external relay: device "
+               "Odoo Go mobile app (iPhone, iPad, Android). Push is opt-in and uses an external relay: device "
                "token, sender, message excerpt, database address/name and record ids are sent once an admin enables it",
     "description": """
-Companion module for the Go for Odoo mobile app (iOS and Android, shown as "Odoo Go" on the phone).
+Companion module for the Odoo Go mobile app (iOS and Android).
 
 * Push notifications for chat messages, @mentions, Inbox and activities. OPT-IN and uses an EXTERNAL SERVICE:
   nothing is sent until an administrator ticks "Send notifications to phones via the Odoo Go relay" in Settings.

@@ -38,13 +38,14 @@ Discuss. These modules add the parts that need a little help from the server:
 |---|---|---|---|---|
 | [Odoo Go Connector](mobile_push_connector/README.md) | `mobile_push_connector` | 20.0.1.1.1 | Push notifications (opt-in, via the Odoo Go push relay), single sign-on through the phone's browser, "Connect your phone" QR codes and team roll-out | `mail` |
 | [Odoo Go AI](odoo_go_ai/README.md) | `odoo_go_ai` | 20.0.1.0.1 | Ask AI: plain-language questions about your data, answered with your own OpenAI key (read-only) | `base_setup` |
-| [Neos Backend Theme](neos_backend_theme/README.md) | `neos_backend_theme` | 20.0.1.0.0 | Free backend theme: light top bar, apps menu with icons, softer cards and lists, Inter font, polished sign-in page, one accent colour from Settings | `base_setup`, `web` |
+| [Neos Clean Backend Theme](neos_backend_theme/README.md) | `neos_backend_theme` | 20.0.1.0.0 | Free theme, calm and close to Odoo.sh: light top bar, apps menu with icons, softer cards and lists, Inter font, polished sign-in page, one accent colour from Settings | `base_setup`, `web` |
+| [Neos Bold Backend Theme](neos_backend_theme_bold/README.md) | `neos_backend_theme_bold` | 20.0.1.0.0 | Free bold theme on top of Clean: split sign-in page with your logo, kanban lanes, gradient buttons, big app launcher, lists as cards | `neos_backend_theme` |
 
-**Bonus: [Neos Backend Theme](neos_backend_theme/README.md)**, a free theme that makes the Odoo web client sleeker and calmer
-(light top bar, app icon menu, soft cards and lists, the Inter font, one accent colour you choose). It works with or
-without the Odoo Go modules.
+**Bonus: two free backend themes**, pick one: [Neos Clean Backend Theme](neos_backend_theme/README.md) keeps Odoo calm
+and close to the Odoo.sh look; [Neos Bold Backend Theme](neos_backend_theme_bold/README.md) builds on it with a split
+sign-in page, kanban lanes and gradients. Both work with or without the Odoo Go modules.
 
-<p align="center"><img src="neos_backend_theme/static/description/cover.png" alt="Neos Backend Theme: make Odoo look nicer" width="70%"></p>
+<p align="center"><img src="neos_backend_theme/static/description/cover.png" alt="Neos Clean Backend Theme" width="49%"> <img src="neos_backend_theme_bold/static/description/cover.png" alt="Neos Bold Backend Theme" width="49%"></p>
 
 Both are optional. The app works with any Odoo 17–20 database without them; install them to get instant push,
 browser single sign-on and Ask AI. Full details are in each module's README.

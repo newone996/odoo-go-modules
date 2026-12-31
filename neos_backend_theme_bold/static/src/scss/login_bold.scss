@@ -1,0 +1,111 @@
+// BOLD prototype: split sign-in page. Brand panel left (dark, crimson/teal glow, drawn circuit traces), card right.
+
+@include media-breakpoint-up(md) {
+    body:has(.o_neos_login_brand) {
+        background: #f6f4ef !important;
+        .o_neos_login_brand ~ .container, .o_neos_login_brand + .container {
+            margin-left: 52vw;
+            width: 48vw;
+            max-width: none;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem !important;
+        }
+        .card.o_database_list { margin-top: 0 !important; }
+    }
+}
+.o_neos_login_brand {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: 52vw;
+    overflow: hidden;
+    align-items: flex-end;
+    background-color: #07070a;
+    background-image:
+        radial-gradient(circle at 12% 0%, rgba(195, 20, 50, .58), rgba(195, 20, 50, 0) 55%),
+        radial-gradient(circle at 92% 18%, rgba(34, 197, 160, .32), rgba(34, 197, 160, 0) 50%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cg fill='none' stroke='%23f6f4ef' stroke-opacity='.10' stroke-width='1.4'%3E%3Cpath d='M0 40h60l20 20h60l20-20h80'/%3E%3Cpath d='M0 120h30l20 20h90l30 30h70'/%3E%3Cpath d='M40 240v-50l30-30v-40'/%3E%3Cpath d='M160 0v50l20 20v60l-20 20v90'/%3E%3Cpath d='M240 100h-40l-15 15'/%3E%3C/g%3E%3Cg fill='%23f6f4ef' fill-opacity='.16'%3E%3Ccircle cx='60' cy='40' r='3'/%3E%3Ccircle cx='140' cy='60' r='3'/%3E%3Ccircle cx='140' cy='140' r='3'/%3E%3Ccircle cx='70' cy='160' r='3'/%3E%3Ccircle cx='180' cy='130' r='3'/%3E%3Ccircle cx='185' cy='115' r='3'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: auto, auto, 240px 240px;
+    color: #f6f4ef;
+    font-family: "Inter", -apple-system, "Segoe UI", sans-serif;
+    &::before {   // radar-like rings, as on the Neos covers
+        content: "";
+        position: absolute;
+        right: -18vw;
+        top: -12vw;
+        width: 48vw;
+        height: 48vw;
+        border-radius: 50%;
+        background: repeating-radial-gradient(circle, rgba(246, 244, 239, .08) 0 1px, transparent 1px 56px),
+                    conic-gradient(from 200deg, rgba(34, 197, 160, .22), rgba(34, 197, 160, 0) 18%);
+        opacity: .8;
+    }
+    &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(7, 7, 10, 0) 45%, rgba(7, 7, 10, .85) 100%);
+    }
+    .o_neos_login_brand_inner {
+        position: relative;
+        z-index: 1;
+        padding: 0 4vw 9vh;
+        max-width: 40rem;
+    }
+    .o_neos_login_logo {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 64px;
+        height: 64px;
+        margin-bottom: 1.75rem;
+        border-radius: 18px;
+        background: rgba(246, 244, 239, .1);
+        border: 1px solid rgba(246, 244, 239, .2);
+        backdrop-filter: blur(6px);
+        img { max-width: 44px; max-height: 44px; }
+    }
+    .o_neos_login_kicker {
+        font-size: .8rem;
+        font-weight: 600;
+        letter-spacing: .3em;
+        text-transform: uppercase;
+        color: rgba(246, 244, 239, .7);
+        margin-bottom: .75rem;
+    }
+    .o_neos_login_company {
+        font-size: clamp(2.2rem, 4vw, 3.6rem);
+        line-height: 1.04;
+        font-weight: 800;
+        letter-spacing: -.035em;
+        background: linear-gradient(90deg, #ffffff 30%, #ffb3c1);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+    .o_neos_login_tagline {
+        margin-top: 1rem;
+        font-size: 1.1rem;
+        color: rgba(246, 244, 239, .72);
+    }
+}
+body:has(.o_neos_login_brand) .card.o_database_list {
+    max-width: 400px !important;
+    padding: .5rem;
+    border-radius: 20px !important;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, .05), 0 30px 60px -20px rgba(16, 24, 40, .25) !important;
+    .oe_login_buttons .btn-primary {
+        background: linear-gradient(135deg, mix($neos-accent, #ff5a7a, 72%), $neos-accent 60%);
+        border: 0;
+        border-radius: 12px;
+        padding: .75rem 1rem;
+        box-shadow: 0 8px 18px -8px rgba($neos-accent, .7);
+    }
+    .form-control { border-radius: 12px; padding: .7rem .9rem; background-color: #fbfaf8; }
+}
+body:has(.o_neos_login_brand) .card.o_database_list .justify-content-between {
+    gap: 1rem;
+    flex-wrap: wrap;
+}

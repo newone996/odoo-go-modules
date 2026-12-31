@@ -1,10 +1,10 @@
 # Part of Neos Backend Theme. See LICENSE file for full copyright and licensing details.
 {
-    "name": "Neos Backend Theme",
+    "name": "Neos Clean Backend Theme",
     "summary": "A sleeker, calmer look for the Odoo web client: light top bar, app icon menu, soft cards and lists, "
                "the Inter font, a polished login page and one accent colour you choose in Settings. Free.",
     "description": """
-A free backend theme by Neos Technologies Ltd. Pure styling (SCSS and one small template): no change to your data,
+The clean edition of the free Neos backend theme by Neos Technologies Ltd. Pure styling (SCSS and one small template): no change to your data,
 records or business logic, and uninstalling restores Odoo's own look.
 
 * Light, refined top bar (or Odoo's coloured bar, in your accent) and an apps menu with app icons
@@ -14,6 +14,8 @@ records or business logic, and uninstalling restores Odoo's own look.
 * Inter typeface bundled with the module (SIL Open Font License), no external font service
 * Polished sign-in page; optional compact density
 * Tested on Community; uses Odoo's own colour variables, so dark mode keeps working where your edition has it
+
+Want more impact? Neos Bold Backend Theme builds on this one (split sign-in page, kanban lanes, gradients).
 
 Pairs with Odoo Go, the native mobile app for Odoo (iPhone, iPad, Android).
 Not affiliated with or endorsed by Odoo S.A.

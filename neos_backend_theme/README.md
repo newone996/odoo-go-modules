@@ -1,4 +1,4 @@
-# Neos Backend Theme for Odoo 17
+# Neos Clean Backend Theme for Odoo 17
 
 A free backend theme by [Neos Technologies](https://odoo.neos-technologies.co.uk) that makes the Odoo web client
 sleeker and calmer, a little closer to the Odoo.sh look, without moving anything your team relies on.
@@ -33,7 +33,7 @@ bundles. Back on the defaults, both records are deleted. Uninstalling deletes th
 ## Install
 
 - **Self-hosted**: copy `neos_backend_theme` into your addons path, restart Odoo, *Apps > Update Apps List*,
-  search "Neos Backend Theme", *Activate*.
+  search "Neos Clean Backend Theme", *Activate*.
 - **Odoo.sh**: add the folder to your repository (or this repository as a submodule on branch `17.0`), push to
   a staging branch, check it, merge to production, activate it in *Apps*.
 - **Odoo Online**: not possible. Odoo Online only allows modules from Odoo's own list, not third-party code.
@@ -48,14 +48,20 @@ Then: *Settings > General Settings > Backend theme*.
 - Dark mode: uses Odoo's colour variables; Community's `color_scheme=dark` bundle checked, nothing breaks.
 - Reports (PDF) keep their own fonts; the website keeps its own theme.
 
+## Two themes: choose one
+
+Want more impact? [Neos Bold Backend Theme](../neos_backend_theme_bold/README.md) (`neos_backend_theme_bold`)
+builds on this module: split sign-in page with your logo, kanban lanes, gradient buttons, a big app launcher.
+Installing Bold installs Clean as its base and shares its Settings; uninstall Bold to return to Clean.
+
 ## Pairs with Odoo Go
 
-[Odoo Go](https://odoo.neos-technologies.co.uk/get?s=theme) is the native iPhone, iPad and Android app for Odoo
+[Odoo Go](https://odoo.neos-technologies.co.uk/get?s=theme-clean) is the native iPhone, iPad and Android app for Odoo
 by the same team.
 
 ## Licence
 
 LGPL-3 (see `LICENSE`). Inter typeface © The Inter Project Authors, SIL Open Font License 1.1.
 
-Neos Backend Theme is made by Neos Technologies Ltd and is not affiliated with or endorsed by Odoo S.A.
+Neos Clean Backend Theme is made by Neos Technologies Ltd and is not affiliated with or endorsed by Odoo S.A.
 Odoo is a trademark of Odoo S.A. Support: hello@neos-technologies.co.uk

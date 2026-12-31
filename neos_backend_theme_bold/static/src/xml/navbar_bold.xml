@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Neos Bold Backend Theme: the current app's icon next to its name in the top bar. -->
+<templates xml:space="preserve">
+    <t t-inherit="web.NavBar" t-inherit-mode="extension">
+        <xpath expr="//DropdownItem[contains(@class, 'o_menu_brand')]" position="before">
+            <img t-if="!this.ui.isSmall and currentApp and currentApp.webIconData" class="o_neos_brand_icon" alt=""
+                 t-att-src="(currentApp.webIconData.startsWith('data:') || currentApp.webIconData.startsWith('/')) ? currentApp.webIconData : ((currentApp.webIconData.startsWith('P') ? 'data:image/svg+xml;base64,' : 'data:image/png;base64,') + currentApp.webIconData)"/>
+        </xpath>
+    </t>
+</templates>

@@ -24,11 +24,11 @@
                              help="Tighter list rows and form spacing to fit more on screen.">
                         <field name="neos_theme_compact"/>
                     </setting>
-                    <setting id="neos_theme_about" string="Neos Backend Theme"
-                             help="Free and open source (LGPL-3) by Neos Technologies. Changes apply after saving and reloading the page.">
+                    <setting id="neos_theme_about" string="Neos Clean Backend Theme"
+                             help="Free and open source (LGPL-3) by Neos Technologies. Changes apply after saving. For a bolder look, install Neos Bold Backend Theme from Apps: it uses these same settings.">
                         <div class="text-muted small mt-1">
                             Pairs with the Odoo Go mobile app for iPhone, iPad and Android.
-                            <a href="https://odoo.neos-technologies.co.uk/get?s=theme" target="_blank" rel="noopener">Get Odoo Go</a>
+                            <a href="https://odoo.neos-technologies.co.uk/get?s=theme-clean" target="_blank" rel="noopener">Get Odoo Go</a>
                         </div>
                     </setting>
                 </block>

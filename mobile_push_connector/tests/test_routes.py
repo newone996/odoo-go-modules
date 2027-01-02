@@ -5,6 +5,7 @@ from odoo.tests import tagged
 from odoo.tests.common import HttpCase, new_test_user
 
 from .common import APP_ID, PushTestMixin
+from ..compat import set_param
 
 
 @tagged("post_install", "-at_install", "mobile_push")
@@ -60,6 +61,20 @@ class TestRoutes(PushTestMixin, HttpCase):
             "chat": True, "mentions": True, "inbox": True, "activities": True,
             "hide_content": False, "hide_content_enforced": False,
         })
+
+    def test_info_partner_ref(self):
+        # DESIGN §10.3: "partner_ref" only when a valid reference is set; the key is absent otherwise
+        icp = self.env["ir.config_parameter"].sudo()
+        set_param(icp, "odoo_go.partner_ref", False)
+        self.authenticate("mp_alice", "alice-pw-123")
+        self.assertNotIn("partner_ref", self.rpc("/mobile_push/info"))
+        set_param(icp, "odoo_go.partner_ref", "acme-erp")
+        self.assertEqual(self.rpc("/mobile_push/info")["partner_ref"], "acme-erp")
+        # typed straight into System Parameters: normalised like the setting, an invalid one is left out
+        set_param(icp, "odoo_go.partner_ref", "  Acme-ERP ")
+        self.assertEqual(self.rpc("/mobile_push/info")["partner_ref"], "acme-erp")
+        set_param(icp, "odoo_go.partner_ref", "acme erp!")
+        self.assertNotIn("partner_ref", self.rpc("/mobile_push/info"))
 
     def test_register_idempotent(self):
         self.authenticate("mp_alice", "alice-pw-123")

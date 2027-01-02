@@ -2,9 +2,10 @@
 """App-facing JSON routes (docs/DESIGN.md §6.1). All need a signed-in session."""
 from odoo import fields, http
 from odoo.http import request
-from ..compat import MAJOR
+from ..compat import MAJOR, get_param
 
 from ..models.mobile_push_service import API_VERSION
+from ..models.res_config_settings import PARAM_PARTNER_REF, valid_partner_ref
 
 # Odoo 19 renamed type="json" to type="jsonrpc" (the old name still works but warns).
 JSON = "jsonrpc" if MAJOR >= 19 else "json"
@@ -23,7 +24,7 @@ class MobilePushController(http.Controller):
     def info(self, **kw):
         service = request.env["mobile.push.service"]
         conf = service._get_config()
-        return {
+        result = {
             "version": API_VERSION,
             "relay_configured": bool(conf["relay_url"]),
             # Opt-in (DESIGN §6.1): until an administrator switches on "Send notifications to phones via the
@@ -33,6 +34,12 @@ class MobilePushController(http.Controller):
             "can_enable": request.env.user.has_group("base.group_system"),
             "preferences": service._get_preferences(request.env.user),
         }
+        # Odoo Go partner programme (DESIGN §10.3): the key is present only when a valid reference is set (a value
+        # typed straight into System Parameters is normalised and re-checked; an invalid one is left out).
+        partner_ref = valid_partner_ref(get_param(request.env["ir.config_parameter"].sudo(), PARAM_PARTNER_REF))
+        if partner_ref:
+            result["partner_ref"] = partner_ref
+        return result
 
     @http.route("/mobile_push/register", type=JSON, auth="user", methods=["POST"])
     def register(self, token=None, platform=None, app_id=None, environment="production",

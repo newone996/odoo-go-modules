@@ -9,7 +9,7 @@ from odoo.tests import tagged
 from odoo.tests.common import HttpCase, new_test_user
 
 from .common import APP_ID, PushTestMixin
-from ..compat import get_param, set_param
+from ..compat import CHANNEL_MODEL, get_param, set_param
 
 
 @tagged("post_install", "-at_install", "mobile_push")
@@ -40,7 +40,7 @@ class TestOptIn(PushTestMixin, HttpCase):
         return body["result"]
 
     def _chat(self):
-        Channel = self.env["discuss.channel"].with_user(self.alice).sudo()
+        Channel = self.env[CHANNEL_MODEL].with_user(self.alice).sudo()
         chat = Channel.search([("channel_type", "=", "chat"),
                                ("channel_member_ids.partner_id", "=", self.alice.partner_id.id),
                                ("channel_member_ids.partner_id", "=", self.bob.partner_id.id)], limit=1)

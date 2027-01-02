@@ -22,7 +22,7 @@ import requests
 from lxml import html as lxml_html
 
 from odoo import _, api, fields, models, release
-from ..compat import get_param, set_param
+from ..compat import CHANNEL_MEMBER_MODEL, CHANNEL_MODEL, get_param, set_param
 
 _logger = logging.getLogger(__name__)
 
@@ -271,7 +271,7 @@ class MobilePushService(models.AbstractModel):
         if not pids or not all(isinstance(p, int) for p in pids):
             pids = message.partner_ids.ids
         mentioned = set(pids)
-        is_channel = record._name == "discuss.channel"
+        is_channel = record._name == CHANNEL_MODEL  # mail.channel on 16
 
         categories = {}  # partner id -> set of categories this message qualifies for
         for r in recipients_data:
@@ -354,7 +354,10 @@ class MobilePushService(models.AbstractModel):
         if not chat_pids:
             return categories
         now = fields.Datetime.now()
-        members = self.env["discuss.channel.member"].sudo().search([
+        Member = self.env[CHANNEL_MEMBER_MODEL].sudo()
+        if "custom_notifications" not in Member._fields:  # 16: no per-member mute or notification setting
+            return categories
+        members = Member.search([
             ("channel_id", "=", channel.id), ("partner_id", "in", chat_pids),
         ])
         allowed = set()

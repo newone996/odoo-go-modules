@@ -36,7 +36,7 @@ Discuss. These modules add the parts that need a little help from the server:
 
 | Module | Technical name | Version | What it does | Depends on |
 |---|---|---|---|---|
-| [Odoo Go Connector](mobile_push_connector/README.md) | `mobile_push_connector` | 20.0.1.1.2 | Push notifications (opt-in, via the Odoo Go push relay), single sign-on through the phone's browser, "Connect your phone" QR codes and team roll-out | `mail` |
+| [Odoo Go Connector](mobile_push_connector/README.md) | `mobile_push_connector` | 20.0.1.2.0 | Push notifications (opt-in, via the Odoo Go push relay), single sign-on through the phone's browser, "Connect your phone" QR codes and team roll-out | `mail` |
 | [Odoo Go AI](odoo_go_ai/README.md) | `odoo_go_ai` | 20.0.1.0.1 | Ask AI: plain-language questions about your data, answered with your own OpenAI key (read-only) | `base_setup` |
 | [Neos Clean Backend Theme](neos_backend_theme/README.md) | `neos_backend_theme` | 20.0.1.0.0 | Free theme, calm and close to Odoo.sh: light top bar, apps menu with icons, softer cards and lists, Inter font, polished sign-in page, one accent colour from Settings | `base_setup`, `web` |
 | [Neos Bold Backend Theme](neos_backend_theme_bold/README.md) | `neos_backend_theme_bold` | 20.0.1.0.0 | Free bold theme on top of Clean: split sign-in page with your logo, kanban lanes, gradient buttons, big app launcher, lists as cards | `neos_backend_theme` |

@@ -4,7 +4,7 @@ from datetime import timedelta
 from markupsafe import Markup
 
 from odoo import Command, fields
-from ..compat import MAJOR, set_param
+from ..compat import CHANNEL_MODEL, MAJOR, set_param
 from odoo.tests import tagged
 from odoo.tests.common import TransactionCase
 from odoo.tools import mute_logger
@@ -27,7 +27,7 @@ class TestTriggers(PushTestMixin, TransactionCase):
         if V >= 18 and channel_type == "channel":
             vals["group_public_id"] = self.env.ref("base.group_user").id
         # created as Alice (Odoo always adds the creator as a member)
-        return self.env["discuss.channel"].with_user(self.alice).sudo().create(vals)
+        return self.env[CHANNEL_MODEL].with_user(self.alice).sudo().create(vals)
 
     def _post(self, record, user, body, partner_ids=None):
         return record.with_user(user).message_post(
@@ -49,11 +49,11 @@ class TestTriggers(PushTestMixin, TransactionCase):
         self.assertEqual(n["title"], "Alice Author")
         self.assertEqual(n["subtitle"], "")
         self.assertEqual(n["body"], "Can you check the delivery date?")
-        self.assertEqual(n["thread_id"], "discuss.channel:%s" % chat.id)
+        self.assertEqual(n["thread_id"], CHANNEL_MODEL + ":%s" % chat.id)
         self.assertEqual(n["collapse_key"], "msg-%s" % message.id)
         self.assertEqual(n["data"], {
             "base_url": "https://mycompany.example.com", "db": self.env.cr.dbname, "uid": self.bob.id,
-            "type": "chat", "model": "discuss.channel", "res_id": chat.id, "message_id": message.id,
+            "type": "chat", "model": CHANNEL_MODEL, "res_id": chat.id, "message_id": message.id,
             "activity_id": None,
         })
         self.assertIsInstance(n["badge"], int)
@@ -68,6 +68,8 @@ class TestTriggers(PushTestMixin, TransactionCase):
         self.assertEqual(notifs[0]["subtitle"], "Project team")
 
     def test_muted_chat_skipped(self):
+        if V < 17:
+            self.skipTest("Odoo 16 channel members cannot be muted (no mute_until_dt)")
         chat = self._channel("chat")
         member = chat.channel_member_ids.filtered(lambda m: m.partner_id == self.bob.partner_id)
         member.mute_until_dt = fields.Datetime.now() + timedelta(days=1)
@@ -75,6 +77,8 @@ class TestTriggers(PushTestMixin, TransactionCase):
         self.assertEqual(self.pending(), [])
 
     def test_chat_no_notif_setting_skipped(self):
+        if V < 17:
+            self.skipTest("Odoo 16 channel members have no notification setting (custom_notifications)")
         chat = self._channel("chat")
         member = chat.channel_member_ids.filtered(lambda m: m.partner_id == self.bob.partner_id)
         member.custom_notifications = "no_notif"

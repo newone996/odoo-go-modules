@@ -11,7 +11,7 @@ technical name is unchanged.)
 > sign-on works without it.
 Odoo Go is made by Neos Technologies Ltd and is not affiliated with or endorsed by Odoo S.A.
 
-- Works on **Odoo 17.0, 18.0, 19.0 and 20.0** (tests also pass on saas-20.1), Community and Enterprise, from one
+- Works on **Odoo 16.0, 17.0, 18.0, 19.0 and 20.0** (tests also pass on saas-20.1), Community and Enterprise, from one
   source tree.
 - Depends only on `mail`. Licence: LGPL-3. Free.
 - odoo.sh, self-hosted and partner-hosted Odoo. (Odoo Online cannot install third-party modules; the app then
@@ -96,6 +96,13 @@ Nothing leaves the database; no opt-in needed. Details: `docs/DESIGN.md` §14.1.
   content for themselves, but cannot show it when this is on).
 - **Send test notification** — sends a test push to *your* registered phones.
 - **Registered devices** — opens the device list.
+- **Odoo partner reference** — optional; only if an Odoo partner set up Odoo Go for you (Odoo Go partner programme),
+  the reference they give you, e.g. `acme-erp`. Saved trimmed and lower-case in System Parameters as
+  `odoo_go.partner_ref`; it must be 2–48 characters of `a-z`, `0-9` and `-`, starting with a letter or digit
+  (anything else is refused); empty removes it. `/mobile_push/info` then returns `"partner_ref": "acme-erp"` (the key
+  is absent when none is set). **The module sends nothing for this setting.** After sign-in the Odoo Go app reads it
+  and adds only this reference to its anonymous trial and purchase counts (for 12 months), so that partner is
+  credited; nothing else is added.
 
 **Settings › Technical › Mobile Push** (developer mode): *Devices* (all phones, with platform, app version, last seen;
 deactivate one to stop pushes to it) and *Retry Queue*.
@@ -122,7 +129,8 @@ names. It keeps only a one-way hash of your relay key and of your database ident
 contain no message content and only short one-way hashes of device tokens. Apple's and Google's push services then
 deliver the notification to the phone under their own terms.
 
-No data is sent anywhere until someone signs in to the Odoo Go app and registers a phone.
+No data is sent anywhere until someone signs in to the Odoo Go app and registers a phone. The optional Odoo partner
+reference (see Settings) is never sent by the module; only the app reads it.
 
 ## How it hooks into Odoo (for developers)
 
@@ -132,7 +140,7 @@ No data is sent anywhere until someone signs in to the Odoo Go app and registers
   `provider` parameter reuses auth_oauth's `list_providers` (17-20: the provider URL; saas-20.1:
   `/web/login-with/<id>`), so state and redirect_uri are exactly those of the login page button.
 
-All checked against the Odoo 17.0, 18.0, 19.0, 20.0 and saas-20.1 sources.
+All checked against the Odoo 16.0, 17.0, 18.0, 19.0, 20.0 and saas-20.1 sources.
 
 - **Messages — `mail.thread._notify_thread`** (override, after `super()`). In all three versions this method computes
   the recipients with `_notify_get_recipients`, creates the `mail.notification` Inbox rows and returns
@@ -144,6 +152,11 @@ All checked against the Odoo 17.0, 18.0, 19.0, 20.0 and saas-20.1 sources.
   - other records: mentioned in a `comment` → *mention*; `inbox` recipient → *inbox*.
   The author is excluded. Scheduled notifications (`scheduled_date` in the future) are skipped and pushed when
   `mail.message.schedule` calls `_notify_thread` again.
+- **Odoo 16** (16.0 branch): Discuss channels are `mail.channel` / `mail.channel.member` (`compat.CHANNEL_MODEL`;
+  push payloads carry `model: "mail.channel"`). 16's channel recipients are only the @mentioned partners, so the
+  module adds the members of DMs and group chats itself, as 17 does (16 has no mute or per-channel notification
+  setting). 16 views use `attrs` (17+ reject it): the 16.0 branch gets `odoo-addons/series-16.0/` on top (settings
+  as `div.o_setting_box`, `fa-arrow-right`, Bootstrap 5.1 `bg-danger`); list columns hide with `invisible="1"`.
 - **Who counts as a chat recipient** is Odoo's own decision, which differs per version: 17 pushes DMs and group chats
   (not muted) and, in public channels, only mentions; 18 and 19 also honour per-channel "All messages / Mentions only /
   Nothing" and the user-level default (mentions only). On top, the module re-applies the member's `mute_until_dt`
@@ -177,17 +190,17 @@ All checked against the Odoo 17.0, 18.0, 19.0, 20.0 and saas-20.1 sources.
 
 ## Tests
 
-`odoo-addons/scripts/run-tests.sh 17|18|19|20|201` installs the module (and auth_oauth) on a throw-away database and
+`odoo-addons/scripts/run-tests.sh 16|17|18|19|20|201` installs the module (and auth_oauth) on a throw-away database and
 runs its tests (sign-in handoff: happy path through the real login form and through an OAuth provider callback, wrong
 verifier, reused/expired code, another handoff's code, other browser, unauthenticated finish, rate limits, session
 independence on logout, password change; push routes, registration idempotency and token moves, each trigger's payload with the relay mocked, author exclusion,
-preferences, hide content, invalid tokens, retry queue, post-commit flush, settings and menus).
+preferences, hide content, invalid tokens, retry queue, post-commit flush, settings and menus, the Odoo partner reference setting and its `partner_ref` in `/mobile_push/info`).
 `relay/scripts/e2e-local.sh 18` runs Odoo + relay + fake APNs/FCM end to end.
 
 ## Publishing on apps.odoo.com (one source tree → three branches)
 
 apps.odoo.com scans one branch per Odoo series. Produce them from this tree with
-`odoo-addons/scripts/make-release-branches.sh` (see the script header): for each of 17.0, 18.0, 19.0 and 20.0 it creates a
+`odoo-addons/scripts/make-release-branches.sh` (see the script header): for each of 16.0, 17.0, 18.0, 19.0 and 20.0 it creates a
 commit on a branch of that name in a separate publishing repository containing only `mobile_push_connector/`, with
 `version` rewritten to `<series>.1.0.0`. The code is identical; only the manifest version differs. Before publishing,
 replace the placeholder `website`, `support`, `icon.png` and `banner.png`.

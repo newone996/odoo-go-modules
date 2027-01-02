@@ -16,12 +16,15 @@ Companion module for the Odoo Go mobile app (iOS and Android).
   admins can print an invite page or send a Discuss message to the team. Sends nothing outside the database.
 * Single sign-on in the app (Google, Microsoft, any OAuth provider, passkeys, 2FA) through the phone's browser.
   Sends nothing outside the database and needs no opt-in.
+* "Odoo partner reference" (optional, Settings): the reference of the Odoo partner who set up Odoo Go for you
+  (Odoo Go partner programme). The module sends nothing for it; the Odoo Go app reads it after sign-in and adds only
+  this reference to its anonymous trial and purchase counts, so that partner is credited.
 
 Odoo Go is made by Neos Technologies Ltd and is not affiliated with or endorsed by Odoo S.A.
 """,
     # Odoo prefixes a bare version with the series (17.0/18.0/19.0) automatically.
     # tools/make_release_branches.sh rewrites it to e.g. "18.0.1.0.0" for apps.odoo.com.
-    "version": "20.0.1.1.2",
+    "version": "20.0.1.2.0",
     "category": "Productivity/Discuss",
     "author": "Neos Technologies Ltd",
     "maintainer": "Neos Technologies Ltd",

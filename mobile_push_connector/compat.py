@@ -1,5 +1,11 @@
 # Part of Mobile Push Connector. See LICENSE file for full copyright and licensing details.
-"""Differences between the Odoo versions this one source tree supports (17.0, 18.0, 19.0, 20.0 and saas-20.x).
+"""Differences between the Odoo versions this one source tree supports (16.0, 17.0, 18.0, 19.0, 20.0 and saas-20.x).
+
+- Odoo 16 calls Discuss channels ``mail.channel`` (members ``mail.channel.member``); 17 renamed them
+  ``discuss.channel`` / ``discuss.channel.member``: use ``CHANNEL_MODEL`` / ``CHANNEL_MEMBER_MODEL``. 16's channel
+  ``_notify_get_recipients`` returns only @mentioned partners (17+ also return chat/group members as ``web_push``
+  recipients), and 16 members have no ``mute_until_dt`` / ``custom_notifications``. 16 views use ``attrs``/``states``
+  (17+ reject them), so the 16.0 release branch gets the XML files in ``odoo-addons/series-16.0/`` on top.
 
 - ``odoo.release.version_info[0]`` is an int on stable series (17, 18, 19, 20) but a string on SaaS series
   (``'saas~20'`` on saas-20.1, the versions Odoo Online runs): always compare ``MAJOR``, never version_info[0].
@@ -8,7 +14,7 @@
   files conditionally, so access is written by ``setup_access`` from a ``<function>`` in the module's data.
 - Odoo 20 removed ``ir.config_parameter.get_param/set_param`` (typed ``get_str``/``set_str``, ``get_bool``, ...):
   use ``get_param``/``set_param`` below.
-- HTTP sessions (sign-in handoff, ``new_login_session``): 17-19 keep them in ``odoo.http`` (a module):
+- HTTP sessions (sign-in handoff, ``new_login_session``): 16-19 keep them in ``odoo.http`` (a module):
   ``odoo.http.root.session_store``, ``odoo.http.get_default_session()`` and the methods ``Session.finalize(env)`` /
   ``Session.logout()``. Odoo 20 and saas-20.x turned ``odoo.http`` into a package: ``odoo.http.session`` has
   ``session_store()``, ``get_default_session()`` and the *functions* ``finalize(session, env)`` (which also calls the
@@ -19,7 +25,7 @@
   The token hashes the user's id, login, password and active flag with ``database.secret`` (plus whatever
   ``_get_session_token_fields`` overrides add, e.g. passkeys), so a password change, deactivation or a new secret invalidates the
   session in every version; logout clears and rotates only the session it is called on.
-- Session device bookkeeping: 17 has none; 18-19 log devices (``res.device.log``) on the first ``auth='user'``
+- Session device bookkeeping: 16/17 have none; 18-19 log devices (``res.device.log``) on the first ``auth='user'``
   request of a session; 20 also keeps ``_devices`` in the session (``_device_salt`` in the default session) and,
   only when ``base.session_check_device`` is on, trusts the first device that uses it. A fresh default session is
   therefore all that is needed for the device that exchanges the code to become the session's first device.
@@ -30,6 +36,8 @@ from odoo.release import version_info
 
 MAJOR = int(str(version_info[0]).split("~")[-1])
 HAS_IR_ACCESS = MAJOR >= 20
+CHANNEL_MODEL = "discuss.channel" if MAJOR >= 17 else "mail.channel"
+CHANNEL_MEMBER_MODEL = CHANNEL_MODEL + ".member"
 
 
 def setup_access(env, module, accesses):
@@ -153,16 +161,20 @@ def new_login_session(request, user):
 
 def get_or_create_chat(env, partner_ids):
     """The direct-message channel between the current user and ``partner_ids`` (created if needed), as the current
-    user. 17/18: ``discuss.channel.channel_get``; 19+: ``_get_or_create_chat`` (19 also takes ``pin``)."""
-    Channel = env["discuss.channel"]
+    user. 16: ``mail.channel.channel_get`` (returns the channel_info dict); 17/18: ``discuss.channel.channel_get``;
+    19+: ``_get_or_create_chat`` (19 also takes ``pin``)."""
+    Channel = env[CHANNEL_MODEL]
     if hasattr(Channel, "_get_or_create_chat"):
         return Channel._get_or_create_chat(partner_ids)
-    return Channel.channel_get(partner_ids)
+    chat = Channel.channel_get(list(partner_ids))
+    if isinstance(chat, dict):  # 16
+        chat = Channel.browse(chat["id"])
+    return chat
 
 
 def group_users(group):
     """All users of ``group`` (incl. through implied groups where the version tracks that): 20+ ``all_user_ids``,
-    19 ``all_user_ids``/``user_ids``, 17/18 ``users``."""
+    19 ``all_user_ids``/``user_ids``, 16-18 ``users``."""
     for name in ("all_user_ids", "user_ids", "users"):
         if name in group._fields:
             return group.mapped(name)

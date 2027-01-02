@@ -107,6 +107,20 @@
                             </div>
                         </div>
                     </div>
+                    <div class="col-12 col-lg-6 o_setting_box" id="odoo_go_partner">
+                        <div class="o_setting_left_pane"/>
+                        <div class="o_setting_right_pane">
+                            <label for="odoo_go_partner_ref"/>
+                            <div class="text-muted">
+                                Only if an Odoo partner set up Odoo Go for you: the reference they give you from the Odoo Go partner programme. Otherwise leave it empty. After sign-in the Odoo Go app reads it and adds only this reference to its anonymous trial and purchase counts, so that partner is credited. Nothing else is added, and this server sends nothing because of this setting.
+                            </div>
+                            <div class="content-group">
+                                <div class="mt8">
+                                    <field name="odoo_go_partner_ref" placeholder="e.g. acme-erp"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </xpath>
         </field>

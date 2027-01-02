@@ -96,6 +96,13 @@ Nothing leaves the database; no opt-in needed. Details: `docs/DESIGN.md` §14.1.
   content for themselves, but cannot show it when this is on).
 - **Send test notification** — sends a test push to *your* registered phones.
 - **Registered devices** — opens the device list.
+- **Odoo partner reference** — optional; only if an Odoo partner set up Odoo Go for you (Odoo Go partner programme),
+  the reference they give you, e.g. `acme-erp`. Saved trimmed and lower-case in System Parameters as
+  `odoo_go.partner_ref`; it must be 2–48 characters of `a-z`, `0-9` and `-`, starting with a letter or digit
+  (anything else is refused); empty removes it. `/mobile_push/info` then returns `"partner_ref": "acme-erp"` (the key
+  is absent when none is set). **The module sends nothing for this setting.** After sign-in the Odoo Go app reads it
+  and adds only this reference to its anonymous trial and purchase counts (for 12 months), so that partner is
+  credited; nothing else is added.
 
 **Settings › Technical › Mobile Push** (developer mode): *Devices* (all phones, with platform, app version, last seen;
 deactivate one to stop pushes to it) and *Retry Queue*.
@@ -122,7 +129,8 @@ names. It keeps only a one-way hash of your relay key and of your database ident
 contain no message content and only short one-way hashes of device tokens. Apple's and Google's push services then
 deliver the notification to the phone under their own terms.
 
-No data is sent anywhere until someone signs in to the Odoo Go app and registers a phone.
+No data is sent anywhere until someone signs in to the Odoo Go app and registers a phone. The optional Odoo partner
+reference (see Settings) is never sent by the module; only the app reads it.
 
 ## How it hooks into Odoo (for developers)
 
@@ -186,7 +194,7 @@ All checked against the Odoo 16.0, 17.0, 18.0, 19.0, 20.0 and saas-20.1 sources.
 runs its tests (sign-in handoff: happy path through the real login form and through an OAuth provider callback, wrong
 verifier, reused/expired code, another handoff's code, other browser, unauthenticated finish, rate limits, session
 independence on logout, password change; push routes, registration idempotency and token moves, each trigger's payload with the relay mocked, author exclusion,
-preferences, hide content, invalid tokens, retry queue, post-commit flush, settings and menus).
+preferences, hide content, invalid tokens, retry queue, post-commit flush, settings and menus, the Odoo partner reference setting and its `partner_ref` in `/mobile_push/info`).
 `relay/scripts/e2e-local.sh 18` runs Odoo + relay + fake APNs/FCM end to end.
 
 ## Publishing on apps.odoo.com (one source tree → three branches)

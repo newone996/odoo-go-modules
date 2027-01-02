@@ -1,12 +1,12 @@
 # Odoo Go modules: free push notifications, single sign-on and Ask AI for the Odoo Go mobile app
 
 [![License: LGPL-3](https://img.shields.io/badge/license-LGPL--3-blue.svg)](LICENSE)
-[![Odoo 17 | 18 | 19 | 20](https://img.shields.io/badge/Odoo-17%20%7C%2018%20%7C%2019%20%7C%2020-714B67.svg)](#supported-versions)
+[![Odoo 16 | 17 | 18 | 19 | 20](https://img.shields.io/badge/Odoo-16%20%7C%2017%20%7C%2018%20%7C%2019%20%7C%2020-714B67.svg)](#supported-versions)
 [![Community & Enterprise](https://img.shields.io/badge/edition-Community%20%26%20Enterprise-875A7B.svg)](https://odoo.neos-technologies.co.uk/community-edition)
 [![iPhone | iPad | Android](https://img.shields.io/badge/app-iPhone%20%7C%20iPad%20%7C%20Android-222.svg)](https://odoo.neos-technologies.co.uk)
 [![Price: free](https://img.shields.io/badge/modules-free-success.svg)](#licence)
 
-**This branch: Odoo 18.0** · other branches: [17.0](https://github.com/newone996/odoo-go-modules/tree/17.0) · [18.0](https://github.com/newone996/odoo-go-modules/tree/18.0) · [19.0](https://github.com/newone996/odoo-go-modules/tree/19.0) · [20.0](https://github.com/newone996/odoo-go-modules/tree/20.0)
+**This branch: Odoo 18.0** · other branches: [16.0](https://github.com/newone996/odoo-go-modules/tree/16.0) · [17.0](https://github.com/newone996/odoo-go-modules/tree/17.0) · [18.0](https://github.com/newone996/odoo-go-modules/tree/18.0) · [19.0](https://github.com/newone996/odoo-go-modules/tree/19.0) · [20.0](https://github.com/newone996/odoo-go-modules/tree/20.0)
 
 Two free, open-source (LGPL-3) Odoo modules that turn your Odoo server into the perfect back end for
 **[Odoo Go](https://odoo.neos-technologies.co.uk)**, the native iPhone, iPad and Android app for Odoo 17, 18,
@@ -70,7 +70,7 @@ browser single sign-on and Ask AI. Full details are in each module's README.
 
 ## Install
 
-Pick the branch that matches your Odoo version (`17.0`, `18.0`, `19.0` or `20.0`).
+Pick the branch that matches your Odoo version (`16.0`, `17.0`, `18.0`, `19.0` or `20.0`).
 
 ### odoo.sh
 
@@ -115,6 +115,7 @@ instead of instant push, and Ask AI on live data needs the module, so it is not 
 
 | Odoo | Branch | Community | Enterprise | odoo.sh | Self-hosted | Odoo Online |
 |---|---|---|---|---|---|---|
+| 16.0 | [`16.0`](https://github.com/newone996/odoo-go-modules/tree/16.0) | ✅ | ✅ | ✅ | ✅ | – (Odoo Online no longer runs 16) |
 | 17.0 | [`17.0`](https://github.com/newone996/odoo-go-modules/tree/17.0) | ✅ | ✅ | ✅ | ✅ | App works; modules can't be installed |
 | 18.0 | [`18.0`](https://github.com/newone996/odoo-go-modules/tree/18.0) | ✅ | ✅ | ✅ | ✅ | App works; modules can't be installed |
 | 19.0 | [`19.0`](https://github.com/newone996/odoo-go-modules/tree/19.0) | ✅ | ✅ | ✅ | ✅ | App works; modules can't be installed |

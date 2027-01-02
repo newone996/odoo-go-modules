@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Brand panel beside the sign-in card (shown from tablet width up). -->
+    <template id="login_layout_brand" inherit_id="web.login_layout" name="Neos Bold Backend Theme: sign-in brand panel">
+        <xpath expr="//div[hasclass('container')]" position="before">
+            <div class="o_neos_login_brand d-none d-md-flex" aria-hidden="true">
+                <div class="o_neos_login_brand_inner">
+                    <div class="o_neos_login_logo" t-if="not res_company.sudo().neos_uses_default_logo">
+                        <img t-attf-src="/web/binary/company_logo{{ '?dbname='+db if db else '' }}" alt=""/>
+                    </div>
+                    <div class="o_neos_login_kicker">Welcome back</div>
+                    <div class="o_neos_login_company" t-esc="res_company.name"/>
+                    <div class="o_neos_login_tagline">Sign in to pick up where you left off.</div>
+                </div>
+            </div>
+        </xpath>
+    </template>
+</odoo>

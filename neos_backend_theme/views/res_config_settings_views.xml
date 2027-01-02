@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Odoo 16: settings are div.o_setting_box inside div.o_settings_container (17+: <block>/<setting>), and
+         visibility uses attrs domains. -->
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.neos_backend_theme</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base_setup.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@id='companies']" position="after">
+                <div id="neos_backend_theme">
+                    <h2>Backend theme</h2>
+                    <div class="row mt16 o_settings_container" name="neos_backend_theme_setting_container">
+                        <div class="col-12 col-lg-6 o_setting_box" id="neos_theme_accent">
+                            <div class="o_setting_left_pane"/>
+                            <div class="o_setting_right_pane">
+                                <span class="o_form_label">Accent colour</span>
+                                <div class="text-muted">
+                                    Buttons, links, the active menu and selections use this colour.
+                                </div>
+                                <div class="content-group mt-2">
+                                    <field name="neos_theme_preset" class="o_light_label" widget="radio"/>
+                                    <div attrs="{'invisible': [('neos_theme_preset', '!=', 'custom')]}" class="mt-2">
+                                        <field name="neos_theme_custom_color" widget="color" class="d-inline-block w-auto p-0 m-0"
+                                               attrs="{'required': [('neos_theme_preset', '=', 'custom')]}"/>
+                                        <field name="neos_theme_custom_color" class="d-inline-block w-auto ms-2" placeholder="#1D64D8"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-lg-6 o_setting_box" id="neos_theme_navbar">
+                            <div class="o_setting_left_pane"/>
+                            <div class="o_setting_right_pane">
+                                <span class="o_form_label">Top bar</span>
+                                <div class="text-muted">
+                                    A light bar with the accent only on what is active, or Odoo's coloured bar.
+                                </div>
+                                <div class="content-group mt-2">
+                                    <field name="neos_theme_navbar" class="o_light_label" widget="radio"/>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-lg-6 o_setting_box" id="neos_theme_compact">
+                            <div class="o_setting_left_pane">
+                                <field name="neos_theme_compact"/>
+                            </div>
+                            <div class="o_setting_right_pane">
+                                <label for="neos_theme_compact"/>
+                                <div class="text-muted">
+                                    Tighter list rows and form spacing to fit more on screen.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-lg-6 o_setting_box" id="neos_theme_about">
+                            <div class="o_setting_left_pane"/>
+                            <div class="o_setting_right_pane">
+                                <span class="o_form_label">Neos Clean Backend Theme</span>
+                                <div class="text-muted">
+                                    Free and open source (LGPL-3) by Neos Technologies. Changes apply after saving. For a bolder look, install Neos Bold Backend Theme from Apps: it uses these same settings.
+                                </div>
+                                <div class="text-muted small mt-1">
+                                    Pairs with the Odoo Go mobile app for iPhone, iPad and Android.
+                                    <a href="https://odoo.neos-technologies.co.uk/get?s=theme-clean" target="_blank" rel="noopener">Get Odoo Go</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,294 @@
+// Neos Backend Theme: the web client. Colours come from Odoo's own variables (set by this module's variable files),
+// Odoo 16: the backend root font size is 12px (17+: 16px), so every rem below is 4/3 of the 17+ value.
+// so a dark colour scheme that redefines them keeps working.
+
+$neos-compact: $neos-density == 'compact';
+$neos-hairline: $o-gray-200;
+$neos-canvas: mix($o-gray-100, $o-gray-200, 50%);
+$neos-shadow-sm: 0 1px 2px rgba(16, 24, 40, .06);
+$neos-shadow-md: 0 1px 3px rgba(16, 24, 40, .08), 0 4px 12px rgba(16, 24, 40, .06);
+$neos-shadow-lg: 0 12px 32px rgba(16, 24, 40, .14), 0 2px 6px rgba(16, 24, 40, .06);
+$neos-row-py: if($neos-compact, .4rem, .7333rem);
+
+:root {
+    --neos-accent: #{$neos-accent};
+    --neos-accent-rgb: #{red($neos-accent)}, #{green($neos-accent)}, #{blue($neos-accent)};
+}
+
+// = Type
+// ----------------------------------------------------------------------------
+.o_web_client {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    // Inter: a tailed lower-case l and an open digit 1 tell l, I and 1 apart
+    font-feature-settings: "cv05" 1, "cv08" 1;
+}
+.o_list_number, .o_field_monetary, .o_field_float, .o_field_integer, .o_kanban_counter_side {
+    font-variant-numeric: tabular-nums;
+}
+
+// = Top bar
+// ----------------------------------------------------------------------------
+.o_main_navbar {
+    border-bottom: $o-navbar-border-bottom;
+    @if $neos-light-navbar {
+        box-shadow: $neos-shadow-sm;
+    }
+    .o_menu_brand {
+        font-weight: 600;
+        letter-spacing: -.01em;
+    }
+    .o_menu_sections .o_nav_entry, .o_menu_sections .dropdown-toggle {
+        font-weight: 500;
+    }
+}
+// Odoo 16's top bar reads fewer variables than 17's: the badge colours come from CSS variables, the brand and the
+// open section use the entry colours, so set them here for both bar styles.
+.o_main_navbar {
+    --o-navbar-badge-bg: #{$o-navbar-badge-bg};
+    --o-navbar-badge-color: #{$o-navbar-badge-color};
+    --o-navbar-badge-text-shadow: none;
+    .o_menu_brand {
+        color: $o-navbar-brand-color;
+    }
+    .dropdown.show > .dropdown-toggle, .o_menu_sections .o_nav_entry.active {
+        background: $o-navbar-entry-bg--active;
+        color: $o-navbar-entry-color--active;
+    }
+    .o_navbar_apps_menu .dropdown-toggle, .o_menu_systray .o_nav_entry, .o_menu_systray .dropdown-toggle {
+        color: $o-navbar-entry-color;
+        &:hover {
+            color: $o-navbar-entry-color--hover;
+        }
+    }
+}
+.o_main_navbar .o_menu_sections .dropdown-toggle, .o_main_navbar .o_menu_sections .o_nav_entry,
+.o_main_navbar .o_menu_systray .dropdown-toggle, .o_main_navbar .o_menu_systray .o_nav_entry {
+    border-radius: $o-border-radius;
+}
+
+// = App menu: a grid of app icons instead of a plain list
+// ----------------------------------------------------------------------------
+.o_neos_apps_menu.dropdown-menu {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fill, minmax(8.6667rem, 1fr));
+    gap: .3333rem;
+    width: unquote("min(48rem, calc(100vw - 1.3333rem))");
+    max-height: calc(100vh - var(--o-navbar-height, 46px) - 1.3333rem);
+    overflow-y: auto;
+    padding: 1rem;
+    .dropdown-item.o_app {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        gap: .6rem;
+        padding: 1rem .3333rem .8rem;
+        border-radius: $o-border-radius-lg;
+        white-space: normal;
+        text-align: center;
+        font-size: 1.0833rem;
+        line-height: 1.25;
+        color: $o-gray-800;
+        &:hover, &.focus, &:focus {
+            background-color: rgba($neos-accent, .08);
+            color: $o-gray-900;
+        }
+    }
+    .o_neos_app_icon {
+        width: 3.6667rem;
+        height: 3.6667rem;
+        border-radius: .9333rem;
+        box-shadow: 0 1px 2px rgba(16, 24, 40, .16);
+        object-fit: cover;
+    }
+    .o_neos_app_icon_placeholder {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: rgba($neos-accent, .12);
+        color: $neos-accent;
+        font-weight: 600;
+        font-size: 1.4667rem;
+        box-shadow: none;
+    }
+}
+
+// = Control panel and search
+// ----------------------------------------------------------------------------
+.o_control_panel {
+    border-bottom-color: $neos-hairline;
+    .o_searchview {
+        border-radius: $o-border-radius-lg;
+        border-color: $o-gray-300;
+        transition: border-color .15s, box-shadow .15s;
+        &:focus-within {
+            border-color: $neos-accent;
+            box-shadow: 0 0 0 3px rgba($neos-accent, .15);
+        }
+    }
+    .breadcrumb-item, .o_last_breadcrumb_item {
+        letter-spacing: -.01em;
+    }
+}
+
+// = Buttons
+// ----------------------------------------------------------------------------
+.o_web_client .btn {
+    font-weight: 500;
+}
+.o_web_client .btn:focus-visible {
+    box-shadow: 0 0 0 3px rgba($neos-accent, .3);
+}
+
+// = Dropdowns, popovers, dialogs
+// ----------------------------------------------------------------------------
+.o_web_client {
+    .dropdown-menu {
+        border-color: $neos-hairline;
+        border-radius: $o-border-radius-lg;
+        box-shadow: $neos-shadow-lg;
+    }
+    .o_main_navbar .dropdown-menu {
+        border-radius: $o-border-radius-lg;
+    }
+    .popover {
+        border-color: $neos-hairline;
+        box-shadow: $neos-shadow-lg;
+    }
+    .modal-content {
+        border: 0;
+        border-radius: 14px;
+        box-shadow: 0 24px 64px rgba(16, 24, 40, .22);
+        overflow: hidden;
+    }
+    .modal-header {
+        border-bottom-color: $neos-hairline;
+    }
+    .modal-footer {
+        border-top-color: $neos-hairline;
+    }
+}
+
+// = Kanban: soft cards on a light canvas
+// ----------------------------------------------------------------------------
+.o_kanban_renderer {
+    background-color: $neos-canvas;
+    .o_kanban_record:not(.o_kanban_ghost):not(.o_kanban_quick_create) {
+        border: 1px solid $neos-hairline;
+        border-radius: $o-border-radius-lg;
+        box-shadow: $neos-shadow-sm;
+        transition: box-shadow .15s, border-color .15s;
+        &:hover {
+            border-color: $o-gray-300;
+            box-shadow: $neos-shadow-md;
+        }
+    }
+    &.o_kanban_grouped .o_kanban_record:not(.o_kanban_ghost) {
+        margin-bottom: if($neos-compact, .5rem, .6667rem) !important;
+    }
+    .o_kanban_header_title .o_column_title {
+        font-weight: 600;
+        letter-spacing: -.01em;
+    }
+}
+
+// = List: calmer header, roomier rows, clear selection
+// ----------------------------------------------------------------------------
+.o_list_renderer .o_list_table {
+    thead th {
+        font-weight: 600;
+        color: $o-gray-700;
+        border-bottom-color: $o-gray-300;
+    }
+    tbody > tr.o_data_row > td {
+        border-color: $neos-hairline;
+    }
+    tbody > tr.o_data_row > td:not(.o_list_record_selector):not(.o_handle_cell):not(.o_list_record_remove) {
+        padding-top: $neos-row-py;
+        padding-bottom: $neos-row-py;
+    }
+    tbody > tr.o_data_row.o_data_row_selected > td {
+        background-color: rgba($neos-accent, .07);
+    }
+    .o_group_header {
+        font-weight: 600;
+    }
+}
+
+// = Form: the sheet as a card on a light canvas
+// ----------------------------------------------------------------------------
+.o_form_view {
+    .o_form_sheet_bg {
+        background-color: $neos-canvas;
+    }
+    .o_form_sheet_bg .o_form_sheet {
+        border: 1px solid $neos-hairline;
+        border-radius: 12px;
+        box-shadow: $neos-shadow-sm;
+    }
+    .o_form_label, .o_td_label .o_form_label {
+        font-weight: 500;
+    }
+    .oe_title h1, .oe_title .o_field_widget[name] {
+        letter-spacing: -.015em;
+    }
+    // Notebook: underline tabs
+    .o_notebook .nav-tabs {
+        border-bottom-color: $neos-hairline;
+        .nav-link {
+            border: 0;
+            border-bottom: 2px solid transparent;
+            margin-bottom: -1px;
+            color: $o-gray-600;
+            font-weight: 500;
+            &:hover {
+                color: $o-gray-900;
+                border-bottom-color: $o-gray-300;
+            }
+            &.active {
+                color: $o-gray-900;
+                background-color: transparent;
+                border-bottom-color: $neos-accent;
+            }
+        }
+    }
+}
+@if $neos-compact {
+    .o_form_view .o_inner_group .o_cell, .o_form_view .o_inner_group > tbody > tr > td {
+        padding-top: 0;
+        padding-bottom: 0;
+    }
+}
+
+// = Settings: highlight the current app
+// ----------------------------------------------------------------------------
+.o_setting_container .settings_tab .tab {
+    border-radius: $o-border-radius;
+    margin: 1px .6667rem;
+    &.selected {
+        background-color: rgba($neos-accent, .10);
+        color: $o-gray-900;
+        font-weight: 600;
+        box-shadow: inset 3px 0 0 $neos-accent;
+    }
+}
+
+// = Settings: a colour swatch next to each accent preset
+// ----------------------------------------------------------------------------
+$neos-preset-swatches: (plum: #714B67, neos: #C31432, teal: #017E84, ocean: #1D64D8, forest: #1F7A4D, slate: #3F4B5B);
+.o_field_widget[name="neos_theme_preset"] {
+    @each $key, $color in $neos-preset-swatches {
+        label[for$="_#{$key}"]::before {
+            content: "";
+            display: inline-block;
+            width: .85em;
+            height: .85em;
+            margin-right: .45em;
+            vertical-align: -.08em;
+            border-radius: 50%;
+            background-color: $color;
+            box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .12);
+        }
+    }
+}

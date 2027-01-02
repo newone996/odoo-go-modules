@@ -1,0 +1,338 @@
+// Neos Bold Backend Theme: loaded after the Clean theme (a dependency). More space, deeper cards, gradients.
+// Odoo 16: the backend root font size is 12px (17+: 16px), so every rem below is 4/3 of the 17+ value.
+
+$neos-accent-2: mix($neos-accent, #ff5a7a, 72%);   // lighter partner for gradients
+$neos-grad: linear-gradient(135deg, $neos-accent-2 0%, $neos-accent 60%, darken($neos-accent, 6%) 100%);
+$neos-layer-1: 0 1px 2px rgba(16, 24, 40, .06), 0 1px 3px rgba(16, 24, 40, .06);
+$neos-layer-2: 0 2px 4px rgba(16, 24, 40, .05), 0 8px 20px -4px rgba(16, 24, 40, .10);
+$neos-layer-3: 0 4px 8px rgba(16, 24, 40, .06), 0 18px 36px -8px rgba(16, 24, 40, .18);
+$neos-bold-canvas: mix($o-gray-100, $o-gray-200, 35%);
+$neos-tint: rgba($neos-accent, .08);
+
+// = Top bar: taller, app icon next to the app name, gradient pill for the open section
+.o_main_navbar {
+    --o-navbar-height: 56px;
+    height: 56px;
+    padding-left: .3333rem;
+    box-shadow: 0 1px 0 $o-gray-200, 0 6px 18px -10px rgba(16, 24, 40, .25);
+    .o_neos_brand_icon {
+        width: 28px;
+        height: 28px;
+        margin: auto .1333rem auto .6667rem;
+        border-radius: 8px;
+        box-shadow: 0 1px 2px rgba(16, 24, 40, .2);
+        align-self: center;
+    }
+    .o_menu_brand {
+        font-size: 1.5333rem;
+        font-weight: 700;
+        letter-spacing: -.02em;
+    }
+    .o_menu_sections {
+        gap: .2rem;
+        .o_nav_entry, .dropdown-toggle {
+            border-radius: 999px !important;
+            margin-top: 10px !important;
+            margin-bottom: 10px !important;
+            height: 36px !important;
+            line-height: 34px !important;
+            padding-left: 1.1333rem !important;
+            padding-right: 1.1333rem !important;
+        }
+        .dropdown.show > .dropdown-toggle, .o_nav_entry.active, .dropdown-toggle.show {
+            background: $neos-grad !important;
+            color: #fff !important;
+            box-shadow: 0 4px 12px -4px rgba($neos-accent, .6);
+        }
+    }
+    .o_navbar_apps_menu .dropdown-toggle, .o_navbar_apps_menu button {
+        width: 40px;
+        height: 40px;
+        margin: 8px .3333rem;
+        border-radius: 12px;
+        justify-content: center;
+        &:hover { background: $neos-tint; color: $neos-accent; }
+    }
+}
+
+// = Apps menu: a big frosted launcher
+.o_neos_apps_menu.dropdown-menu {
+    grid-template-columns: repeat(6, 9.6667rem) !important;
+    width: auto !important;
+    gap: .6667rem !important;
+    padding: 1.6667rem !important;
+    margin-top: .6667rem !important;
+    border: 1px solid rgba(255, 255, 255, .6) !important;
+    border-radius: 22px !important;
+    background: rgba(255, 255, 255, .86) !important;
+    backdrop-filter: blur(18px) saturate(1.4);
+    box-shadow: 0 30px 80px -20px rgba(16, 24, 40, .45), 0 0 0 1px rgba(16, 24, 40, .05) !important;
+    .dropdown-item.o_app {
+        padding: 1.3333rem .3333rem 1.1333rem !important;
+        border-radius: 16px !important;
+        font-weight: 500;
+        transition: transform .15s, background-color .15s;
+        &:hover, &.focus { transform: translateY(-2px); background: $neos-tint !important; }
+    }
+    .o_neos_app_icon {
+        width: 4.6667rem !important;
+        height: 4.6667rem !important;
+        border-radius: 1.3333rem !important;
+        box-shadow: 0 6px 14px -4px rgba(16, 24, 40, .35) !important;
+    }
+}
+
+// = Buttons: gradient primary, softer secondary. Odoo 16's chatter uses "btn btn-link btn-primary" (links in the
+// primary colour) and "btn btn-light btn-primary" (the attachment button): those keep their own look.
+.o_web_client {
+    .btn:not(.btn-link) {
+        border-radius: 10px;
+        padding-left: 1.2rem;
+        padding-right: 1.2rem;
+    }
+    .btn-primary:not(.btn-link):not(.btn-light) {
+        background: $neos-grad;
+        border-color: transparent;
+        box-shadow: 0 1px 2px rgba(16, 24, 40, .1), 0 4px 10px -4px rgba($neos-accent, .55), inset 0 1px 0 rgba(255, 255, 255, .18);
+        &:hover, &:focus { background: $neos-grad; filter: brightness(1.06); border-color: transparent; }
+        &:active { filter: brightness(.95); }
+    }
+    .btn-secondary {
+        background-color: $o-view-background-color;
+        border: 1px solid $o-gray-300;
+        box-shadow: $neos-layer-1;
+        &:hover { background-color: $o-gray-100; }
+    }
+}
+
+// = Control panel: more air
+.o_control_panel {
+    padding-top: 1.2rem !important;
+    padding-bottom: 1.2rem !important;
+    .o_searchview {
+        border-radius: 999px;
+        min-height: 38px;
+        padding-left: 1rem;
+        background-color: $o-gray-100;
+        border-color: transparent;
+        &:focus-within { background-color: $o-view-background-color; }
+    }
+    .o_breadcrumb .active, .o_last_breadcrumb_item, .breadcrumb-item.active {   // 16: .breadcrumb-item.active
+        font-size: 1.6rem;
+        font-weight: 700;
+    }
+}
+.o_cp_switch_buttons .btn, .o_switch_view {
+    border-radius: 8px !important;
+}
+
+// = Kanban: bigger floating cards with a hover lift
+.o_kanban_renderer {
+    background-color: $neos-bold-canvas;
+    .o_kanban_record:not(.o_kanban_ghost):not(.o_kanban_quick_create) {
+        border: 1px solid rgba(16, 24, 40, .06);
+        border-radius: 14px;
+        box-shadow: $neos-layer-2;
+        padding: .4667rem .3333rem;
+        transition: transform .18s ease, box-shadow .18s ease;
+        &:hover {
+            transform: translateY(-3px);
+            box-shadow: $neos-layer-3;
+            border-color: rgba($neos-accent, .25);
+        }
+    }
+    &.o_kanban_grouped .o_kanban_record:not(.o_kanban_ghost) {
+        margin-bottom: 1rem !important;
+    }
+    .o_kanban_group {
+        padding-left: .8rem !important;
+        padding-right: .8rem !important;
+    }
+    .o_kanban_header_title .o_column_title {
+        font-size: 1.4rem;
+        font-weight: 700;
+    }
+    .o_column_progress .progress, .o_kanban_counter_progress { border-radius: 999px; height: 6px; }   // 16: .o_kanban_counter_progress
+}
+
+// = Avatars: round, with a white ring
+.o_web_client {
+    .o_avatar img, img.o_avatar, .o_m2o_avatar > img, .o_kanban_record .o_avatar img, .o-mail-Message-avatar, .o_Message_authorAvatar {
+        border-radius: 50% !important;
+        box-shadow: 0 0 0 2px $o-view-background-color, 0 1px 3px rgba(16, 24, 40, .25);
+    }
+}
+
+// = Lists: header strip, zebra rows, tinted hover, sticky header kept
+.o_list_renderer .o_list_table {
+    thead th {
+        background-color: $o-gray-100 !important;
+        color: $o-gray-600 !important;
+        font-size: 1.04rem;
+        font-weight: 600;
+        letter-spacing: .04em;
+        text-transform: uppercase;
+        padding-top: .9333rem !important;
+        padding-bottom: .9333rem !important;
+        border-bottom: 1px solid $o-gray-200 !important;
+    }
+    tbody > tr.o_data_row:nth-child(even) > td {
+        background-color: rgba($o-gray-900, .018);
+    }
+    tbody > tr.o_data_row:hover > td {
+        background-color: rgba($neos-accent, .05) !important;
+    }
+    tbody > tr.o_data_row > td:not(.o_list_record_selector):not(.o_handle_cell):not(.o_list_record_remove) {
+        padding-top: if($neos-compact, .5333rem, .96rem) !important;
+        padding-bottom: if($neos-compact, .5333rem, .96rem) !important;
+    }
+    tbody > tr.o_data_row > td:first-child { box-shadow: inset 3px 0 0 transparent; }
+    tbody > tr.o_data_row:hover > td:first-child { box-shadow: inset 3px 0 0 $neos-accent; }
+}
+.o_list_renderer {
+    margin: 1rem 1.3333rem 0;
+    border: 1px solid $o-gray-200;
+    border-radius: 14px;
+    box-shadow: $neos-layer-1;
+    background-color: $o-view-background-color;
+}
+.o_list_view .o_content, .o_list_view > .o_content {
+    background-color: $neos-bold-canvas;
+}
+
+// = Forms: roomy sheet, section headers, field groups as cards, pill status bar
+.o_form_view {
+    .o_form_sheet_bg { background-color: $neos-bold-canvas; }
+    .o_form_sheet_bg .o_form_sheet {
+        border-radius: 18px;
+        border: 1px solid rgba(16, 24, 40, .06);
+        box-shadow: $neos-layer-2;
+        padding: 2.6667rem 3rem !important;
+        margin-top: 1.3333rem !important;
+    }
+    .oe_title h1, .oe_title .o_field_widget[name] { font-size: 2.6667rem; font-weight: 750; }
+    .o_horizontal_separator, .o_group .o_horizontal_separator {
+        margin-top: 1.6667rem;
+        padding-bottom: .5333rem;
+        border-bottom: 2px solid $o-gray-200;
+        color: $neos-accent;
+        font-size: 1.04rem;
+        font-weight: 700;
+        letter-spacing: .07em;
+        text-transform: uppercase;
+    }
+    .o_form_sheet > .o_group > .o_inner_group, .o_form_sheet > .row > .o_inner_group,
+    .o_form_sheet .o_group.row > .o_inner_group {
+        background-color: mix($o-gray-100, $o-view-background-color, 55%);
+        border: 1px solid $o-gray-200;
+        border-radius: 12px;
+        padding: 1.1333rem 1.3333rem .6667rem;
+        margin: 0 .6667rem 1rem 0;
+    }
+    .o_notebook .nav-tabs .nav-link { padding: .8rem 1.3333rem; }
+    .o_notebook .nav-tabs .nav-link.active { border-bottom-width: 3px; }
+}
+.o_form_view .o_statusbar_status {
+    gap: .4667rem;
+    .o_arrow_button_wrap { gap: .4667rem; }
+    .o_arrow_button:not(.d-none) {
+        clip-path: none !important;
+        margin-left: 0 !important;
+        border-radius: 999px !important;
+        padding: .4rem 1.2rem !important;
+        background-color: $o-gray-100 !important;
+        color: $o-gray-700 !important;
+        font-weight: 500;
+        &::before, &::after { display: none !important; }
+        &.o_arrow_button_current {
+            background: $neos-grad !important;
+            color: #fff !important;
+            box-shadow: 0 4px 10px -4px rgba($neos-accent, .6);
+        }
+    }
+}
+.o_form_view .o_form_statusbar {
+    padding-top: .6667rem;
+    padding-bottom: .6667rem;
+}
+
+// = Chatter: messages as a clean timeline (16: .o_Chatter / .o_ThreadView / .o_Message)
+.o-mail-Chatter, .o_Chatter {
+    .o-mail-Thread, .o_ThreadView { position: relative; }
+    .o-mail-Message, .o_Message {
+        position: relative;
+        margin: 0 .6667rem .8rem 0;
+        padding: .8rem 1rem;
+        border-radius: 12px;
+        background-color: $o-view-background-color;
+        border: 1px solid $o-gray-200;
+        box-shadow: $neos-layer-1;
+        &::before {
+            content: "";
+            position: absolute;
+            left: 2.2rem;
+            top: -0.65rem;
+            height: .8667rem;
+            border-left: 2px solid $o-gray-200;
+        }
+    }
+}
+.o-mail-Form-chatter, .o_FormRenderer_chatterContainer { background-color: $neos-bold-canvas; }
+
+// = Discuss: canvas sidebar, pill selection (16: .o_DiscussSidebar, .o_DiscussSidebarMailbox, .o_DiscussSidebarCategoryItem)
+.o-mail-DiscussSidebar, .o_DiscussSidebar {
+    background-color: $neos-bold-canvas !important;
+    border-right: 1px solid $o-gray-200;
+    .o-mail-DiscussSidebar-item, .o-mail-DiscussSidebarChannel, .o-mail-DiscussSidebarMailbox, .o_DiscussSidebarMailbox, .o_DiscussSidebarCategoryItem {
+        border-radius: 10px;
+        margin: 1px .6667rem;
+    }
+    .o-active, .bg-inherit.o-active, .o-mail-DiscussSidebar-item.o-active, .o_DiscussSidebarMailbox.o-active, .o_DiscussSidebarCategoryItem.o-active {
+        background-color: rgba($neos-accent, .12) !important;
+        color: $o-gray-900 !important;
+        font-weight: 600;
+    }
+}
+
+// = Settings: app list as pills, section headers as cards
+.o_setting_container {
+    .settings_tab {
+        background-color: $neos-bold-canvas;
+        padding-top: .6667rem;
+        .tab { border-radius: 10px !important; margin: 2px .8rem !important; padding: .4667rem .8rem; }
+        .tab.selected { background: $neos-grad !important; color: #fff !important; box-shadow: 0 4px 10px -4px rgba($neos-accent, .55) !important; }
+    }
+    .settings > .app_settings_block > h2, .app_settings_block h2, .o_setting_container h2 {
+        background-color: transparent !important;
+        border-left: 4px solid $neos-accent;
+        margin: 1.6667rem 1.3333rem .6667rem !important;
+        padding: .4667rem 1.1333rem !important;
+        font-size: 1.4rem !important;
+        font-weight: 700 !important;
+    }
+}
+
+// = Dialogs
+.o_web_client .modal-content { border-radius: 20px; }
+.o_web_client .modal-header { padding: 1.4667rem 2rem; }
+.o_web_client .modal-title { font-weight: 700; }
+
+// = Kanban lanes: each column a soft rounded lane, so the board reads as a board
+.o_kanban_renderer.o_kanban_grouped {
+    padding: 1rem .6667rem;
+    gap: .3333rem;
+    .o_kanban_group:not(.o_column_folded) {
+        background: linear-gradient(180deg, rgba(255, 255, 255, .85), rgba(255, 255, 255, .35));
+        border: 1px solid rgba(16, 24, 40, .05);
+        border-radius: 18px;
+        margin: 0 .4rem;
+        padding-top: .8rem !important;
+        padding-bottom: .8rem !important;
+    }
+    .o_kanban_header { padding-left: .3333rem; padding-right: .3333rem; }
+    .o_kanban_record:not(.o_kanban_ghost) .o_kanban_record_title, .o_kanban_record:not(.o_kanban_ghost) span.fw-bold:not(.badge):not(.o_tag):not(.rounded-pill) {
+        font-size: 1.3333rem;
+        font-weight: 700 !important;
+        letter-spacing: -.01em;
+    }
+}

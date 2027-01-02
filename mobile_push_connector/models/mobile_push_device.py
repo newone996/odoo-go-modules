@@ -53,7 +53,7 @@ class MobilePushDevice(models.Model):
 
     @api.model
     def _setup_access(self):
-        """ACLs + record rules on 17-19, ir.access on 20+ (compat.setup_access). Called from security/access.xml."""
+        """ACLs + record rules on 16-19, ir.access on 20+ (compat.setup_access). Called from security/access.xml."""
         setup_access(self.env, "mobile_push_connector", [
             {"id": "access_mobile_push_device_user", "legacy_rule_id": "rule_mobile_push_device_own",
              "name": "Mobile push device: own devices only", "model": "mobile.push.device",
@@ -78,8 +78,8 @@ class MobilePushDevice(models.Model):
     def _load_version_specific_views(self):
         """Create the list views and window actions with XML ids owned by this module.
 
-        Odoo 17 uses ``<tree>`` / view_mode "tree"; 18 and 19 only accept ``<list>`` /
-        "list". Called from views/mobile_push_views.xml on install and upgrade."""
+        Odoo 16/17 use ``<tree>`` / view_mode "tree"; 18+ only accept ``<list>`` /
+        "list". 16 hides list columns with ``invisible="1"`` (17 ``column_invisible``). Called from views/mobile_push_views.xml on install and upgrade."""
         tag = "list" if MAJOR >= 18 else "tree"
         module = "mobile_push_connector"
         views = [
@@ -94,8 +94,8 @@ class MobilePushDevice(models.Model):
                         '<field name="user_id"/><field name="device_name"/><field name="platform"/>'
                         '<field name="app_version"/><field name="environment" optional="hide"/>'
                         '<field name="locale" optional="hide"/><field name="last_seen"/>'
-                        '<field name="last_error" optional="show"/><field name="active" column_invisible="1"/>'
-                        '</%s>' % (tag, tag)
+                        '<field name="last_error" optional="show"/><field name="active" %s="1"/>'
+                        '</%s>' % (tag, "column_invisible" if MAJOR >= 17 else "invisible", tag)
                     ),
                 },
                 "noupdate": False,

@@ -69,6 +69,14 @@
                             </div>
                         </div>
                     </setting>
+                    <setting id="odoo_go_partner" string="Odoo partner reference"
+                             help="Only if an Odoo partner set up Odoo Go for you: the reference they give you from the Odoo Go partner programme. Otherwise leave it empty. After sign-in the Odoo Go app reads it and adds only this reference to its anonymous trial and purchase counts, so that partner is credited. Nothing else is added, and this server sends nothing because of this setting.">
+                        <div class="content-group">
+                            <div class="mt8">
+                                <field name="odoo_go_partner_ref" placeholder="e.g. acme-erp"/>
+                            </div>
+                        </div>
+                    </setting>
                 </block>
             </xpath>
         </field>

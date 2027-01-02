@@ -11,6 +11,7 @@ from odoo.exceptions import UserError
 from odoo.tests import tagged
 from odoo.tests.common import HttpCase, new_test_user
 
+from ..compat import CHANNEL_MODEL
 from ..controllers import auth as auth_ctrl
 from ..controllers import connect as connect_ctrl
 from ..compat import get_param
@@ -182,19 +183,19 @@ class TestConnect(HttpCase):
         # a portal user in the group is skipped too (Odoo 20 already refuses linking one through user_ids' domain)
         group.write({("user_ids" if "user_ids" in group._fields else "users"): [(4, self.bob.id), (4, self.portal.id)]})
         Message = self.env["mail.message"].sudo()
-        before = Message.search_count([("model", "=", "discuss.channel"), ("author_id", "=", self.admin_user.partner_id.id)])
+        before = Message.search_count([("model", "=", CHANNEL_MODEL), ("author_id", "=", self.admin_user.partner_id.id)])
         wizard = Rollout.create({"user_ids": [(6, 0, [self.alice.id, self.admin_user.id])],
                                  "group_ids": [(6, 0, [group.id])]})
         self.assertEqual(wizard.recipient_count, 2, "Alice + Bob; never yourself or portal users")
         self.assertIn("odoo.neos-technologies.co.uk/c#v=1&u=", wizard.invite_link)
-        self.assertEqual(Message.search_count([("model", "=", "discuss.channel"),
+        self.assertEqual(Message.search_count([("model", "=", CHANNEL_MODEL),
                                                ("author_id", "=", self.admin_user.partner_id.id)]), before,
                          "creating the wizard sends nothing")
         action = wizard.action_send()
         self.assertEqual(action["params"]["type"], "success")
-        sent = Message.search([("model", "=", "discuss.channel"), ("author_id", "=", self.admin_user.partner_id.id)])
+        sent = Message.search([("model", "=", CHANNEL_MODEL), ("author_id", "=", self.admin_user.partner_id.id)])
         self.assertEqual(len(sent) - before, 2)
-        channels = self.env["discuss.channel"].sudo().browse(sent.mapped("res_id"))
+        channels = self.env[CHANNEL_MODEL].sudo().browse(sent.mapped("res_id"))
         self.assertEqual(set(channels.mapped("channel_type")), {"chat"})
         self.assertIn("Connect your phone", sent[0].body)
         self.assertEqual(wizard.action_open_team_page()["url"], "/odoo_go/connect/team")

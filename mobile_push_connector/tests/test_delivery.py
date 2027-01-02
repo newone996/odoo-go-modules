@@ -6,14 +6,14 @@ from odoo.tests import tagged
 from odoo.tests.common import TransactionCase
 
 from .common import RELAY, PushTestMixin
-from ..compat import get_param, set_param
+from ..compat import CHANNEL_MODEL, get_param, set_param
 
 
 @tagged("post_install", "-at_install", "mobile_push")
 class TestDelivery(PushTestMixin, TransactionCase):
 
     def _dm_notifications(self, body="Hello"):
-        Channel = self.env["discuss.channel"].with_user(self.alice).sudo()
+        Channel = self.env[CHANNEL_MODEL].with_user(self.alice).sudo()
         # Odoo 20 allows one chat per set of members (unique discuss_channel.member_indices): reuse it
         chat = Channel.search([("channel_type", "=", "chat"),
                                ("channel_member_ids.partner_id", "=", self.alice.partner_id.id),
@@ -122,7 +122,7 @@ class TestDelivery(PushTestMixin, TransactionCase):
     def test_postcommit_flush_registered(self):
         """The real path: a callback in cr.postcommit sends the batch after commit."""
         self._dm_notifications()  # pending() cleared it; post again without clearing
-        chat = self.env["discuss.channel"].sudo().search([("name", "=", "dm")], limit=1)
+        chat = self.env[CHANNEL_MODEL].sudo().search([("name", "=", "dm")], limit=1)
         chat.with_user(self.alice).message_post(body="after commit", message_type="comment",
                                                 subtype_xmlid="mail.mt_comment")
         self.assertTrue(self.env.cr.postcommit._funcs)

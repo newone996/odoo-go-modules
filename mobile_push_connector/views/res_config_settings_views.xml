@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Odoo 16.0 version of views/res_config_settings_views.xml (copied over it by make-release-branches.sh for the
+         16.0 branch): 16's settings form is div.app_settings_block > h2 + div.o_settings_container > div.o_setting_box
+         (17+ use <app>/<block>/<setting>), and 16 hides with attrs domains, not invisible= expressions. -->
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.mobile_push</field>
+        <field name="model">res.config.settings</field>
+        <!-- mail's view replaces base_setup's div#emails with its Discuss container on 16 -->
+        <field name="inherit_id" ref="mail.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@id='emails']" position="after">
+                <h2>Odoo Go Connector</h2>
+                <div class="row mt16 o_settings_container" id="mobile_push">
+                    <div class="col-12 o_setting_box" id="mobile_push_relay_enabled">
+                        <div class="o_setting_left_pane">
+                            <field name="mobile_push_relay_enabled"/>
+                        </div>
+                        <div class="o_setting_right_pane">
+                            <label for="mobile_push_relay_enabled"/>
+                            <div class="text-muted">
+                                Push notifications on the phones of people who use the Odoo Go mobile app. Off until you switch it on.
+                            </div>
+                            <div class="content-group">
+                                <div class="alert alert-info mt8 mb0" role="status" id="mobile_push_data_notice">
+                                    <p class="mb-1"><strong>What is sent, and where.</strong>
+                                        When this is on, this server sends each notification to the Odoo Go push relay,
+                                        an external service run by Neos Technologies Ltd, which passes it to Apple (iPhone)
+                                        or Google Firebase (Android) to reach the phone. Each notification contains:</p>
+                                    <ul class="mb-1">
+                                        <li>the phone's push token (device token);</li>
+                                        <li>the sender's name and the record or channel name;</li>
+                                        <li>an excerpt of the message, up to 240 characters, unless "Hide message content" is on (then only "New message");</li>
+                                        <li>the unread count, this database's web address and name, and record ids
+                                            (user, document, message or activity) so the app opens the right screen.</li>
+                                    </ul>
+                                    <p class="mb-1">On first use the relay also receives this database's UUID, web address
+                                        and Odoo version to issue an access key. The relay forwards notifications without
+                                        storing them.</p>
+                                    <p class="mb-0">While this is off, phones can register but receive nothing, and nothing
+                                        is sent outside this database. Sign-in through the phone's browser (single sign-on)
+                                        never needs this switch.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-lg-6 o_setting_box" id="mobile_push_hide_content"
+                         attrs="{'invisible': [('mobile_push_relay_enabled', '=', False)]}">
+                        <div class="o_setting_left_pane">
+                            <field name="mobile_push_hide_content"/>
+                        </div>
+                        <div class="o_setting_right_pane">
+                            <label for="mobile_push_hide_content"/>
+                            <div class="text-muted">
+                                Lock screens show only the sender and 'New message'; message text is never sent to the relay.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-lg-6 o_setting_box" id="mobile_push_relay"
+                         attrs="{'invisible': [('mobile_push_relay_enabled', '=', False)]}">
+                        <div class="o_setting_left_pane"/>
+                        <div class="o_setting_right_pane">
+                            <span class="o_form_label">Push relay</span>
+                            <div class="text-muted">
+                                Advanced: the relay address. Keep the default unless you run your own relay.
+                            </div>
+                            <div class="content-group">
+                                <div class="mt8">
+                                    <label for="mobile_push_relay_url" string="Relay URL" class="o_light_label"/>
+                                    <field name="mobile_push_relay_url" class="w-100"/>
+                                </div>
+                                <div class="mt8">
+                                    <button name="action_mobile_push_test" type="object" string="Send test notification"
+                                            class="btn-link" icon="fa-arrow-right"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-lg-6 o_setting_box" id="odoo_go_rollout">
+                        <div class="o_setting_left_pane"/>
+                        <div class="o_setting_right_pane">
+                            <span class="o_form_label">Roll out to your team</span>
+                            <div class="text-muted">
+                                Everyone finds "Connect your phone" in their user menu: a QR code that signs the app in without typing (works without push, nothing leaves the database). Print a team page or send people a Discuss message.
+                            </div>
+                            <div class="content-group">
+                                <div class="mt8">
+                                    <button name="%(mobile_push_connector.action_odoo_go_rollout)d" type="action"
+                                            string="Roll out to your team" class="btn-link" icon="fa-arrow-right"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-lg-6 o_setting_box" id="mobile_push_devices">
+                        <div class="o_setting_left_pane"/>
+                        <div class="o_setting_right_pane">
+                            <span class="o_form_label">Registered phones</span>
+                            <div class="text-muted">
+                                Phones signed in to the Odoo Go app on this database.
+                            </div>
+                            <div class="content-group">
+                                <div class="mt8">
+                                    <button name="%(mobile_push_connector.action_mobile_push_device)d" type="action"
+                                            string="Registered devices" class="btn-link" icon="fa-arrow-right"/>
+                                    <field name="mobile_push_device_count" class="ms-2 oe_inline" readonly="1"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

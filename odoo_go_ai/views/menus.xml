@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_odoo_go_ai_root" name="Odoo Go AI" parent="base.menu_custom" sequence="61"
+              groups="base.group_system"/>
+    <menuitem id="menu_odoo_go_ai_log" name="Usage Log" parent="menu_odoo_go_ai_root"
+              action="odoo_go_ai.action_odoo_go_ai_log" sequence="10"/>
+</odoo>
